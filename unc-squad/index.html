@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unc Squad vs Forever Hooperz | Burlington D5</title>
+<meta name="description" content="Six player reports, the 12–0 run, shot charts and matchup film. Burlington D5, December 14.">
+<meta name="theme-color" content="#0a0f18">
+<meta property="og:title" content="Unc Squad vs Forever Hooperz">
+<meta property="og:description" content="Watch the 12–0 run. Find your shots, defensive possessions and player report.">
+<meta property="og:image" content="https://jaykhanhub.github.io/elite-brodie/unc-squad/release.jpg">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="unc.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="court.css">
+<script defer src="portraits.js"></script><script defer src="data.js"></script><script defer src="court.js"></script><script defer src="game.js"></script>
+<link rel="stylesheet" href="team.css">
+<script defer src="teams.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 2v20L22 12z" fill="currentColor"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></g></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4v16l12-8zm13 0h3v16h-3z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2"/></symbol>
+</defs></svg>
+<header id="top"><div class="wrap bar">
+<details class="teams"><summary class="brand" aria-label="Switch team, Unc Squad selected"><i></i>Unc Squad</summary><div class="clubList"><a href="../"><i aria-hidden="true">E</i><span><b>Elite</b>13 Dec 2026 · D5</span></a><a href="#top" aria-current="page"><i aria-hidden="true">U</i><span><b>Unc Squad</b>14 Dec 2026 · D5</span></a></div></details><div class="league">Burlington <b>/</b> D5</div>
+<nav><a href="#players">Players</a><a href="#court" class="charts">Shots</a><a href="#box">Box score</a>
+<button id="shareGame" class="icon" aria-label="Share game"><svg><use href="#share"/></svg></button></nav>
+</div></header>
+<div id="quick" inert>
+<div class="wrap">
+  <a class="brand" href="#top" aria-label="Back to score"><i></i>Unc Squad</a>
+  <label class="switch"><select aria-label="Switch player"></select></label>
+  <nav aria-label="Player sections">
+    <a href="#players" data-page="players">Film</a>
+    <a href="#reads" data-page="reads">Report</a>
+    <a href="#matches" data-page="matches">NBA</a>
+    <a href="#court" data-page="court">Shots</a>
+    <a href="#box" data-page="box">Box<span>&nbsp;score</span></a>
+  </nav>
+  <button class="icon" id="quickShare" aria-label="Share this section"><svg><use href="#share"/></svg></button>
+</div></div>
+<main>
+<section class="hero" aria-label="Final score">
+<div class="wrap heroInside">
+<button id="heroFilm" aria-label="Watch Unc Squad game highlights" tabindex="-1"><img src="release.jpg" fetchpriority="high" alt="Haseeb pulls up from the top of the arc in transition"><video id="lead" muted playsinline preload="none" aria-hidden="true"></video></button>
+<div class="heroScore">
+<h1 class="sr">Unc Squad 56, Forever Hooperz 60 on the gym scoreboard</h1>
+<div class="scoreboard">
+<div class="final"><strong>Gym score</strong><time datetime="2026-12-14">14 Dec 2026</time></div>
+<div class="score"><span>56</span>Unc Squad</div><div class="score away"><span>60</span>Forever Hooperz</div>
+</div>
+<button class="cta" id="watch"><svg><use href="#play"/></svg>Watch the reel <span>0:49</span></button>
+<button class="noteScore explain">Brodie lists a 66–60 win <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="8"/><path d="M10 9v6M10 5v2"/></svg></button>
+</div></div></section>
+<div class="wrap">
+<section id="players">
+<div class="between"><h2>Choose a player</h2><button class="sharePerson link"><svg><use href="#share"/></svg><span>Share player</span></button></div>
+<div id="roster" aria-label="Choose an Unc Squad player" role="group"></div>
+<div id="profile"></div>
+</section>
+<section id="court" class="block"></section>
+<section class="block" id="box">
+<div class="between"><h2>Box score</h2><a class="link" download="Unc Squad stats.csv" href="stats.csv">Download CSV</a></div>
+<div class="teamStats"><div><span>Unc FG</span><b>22/67</b><strong>32.8%</strong></div><div><span>Hooperz FG</span><b>28/70</b><strong>40.0%</strong></div><div><span>Guarded FG</span><b>20/49</b><strong>40.8%</strong></div></div>
+<div class="scoreTabs"><div class="tabs" role="group" aria-label="Box score view"><button aria-pressed="true">Game</button><button>Shooting</button><button>Defense</button><button>Splits</button><button>Brodie</button></div><span>Film stats · Tap a name for the report</span></div>
+<div id="openBreakdown" hidden><span>Open looks <b>8/21</b> · 38.1%</span><button class="link" id="teamOpen"><svg><use href="#play"/></svg>Watch all 21</button></div><div class="tableWrap" tabindex="0" role="region" aria-label="Scroll for all stats"><table id="table" aria-label="Game stats for Unc Squad"></table></div>
+<div class="fine between"><span>Film totals include one team rebound, one team turnover and one unassigned foul. Minutes and +/− are estimates.</span><button class="explain link">Scoring notes</button></div>
+</section>
+<section class="block" id="swing"><div class="run"><div class="small">Second half &nbsp; / &nbsp; Down 43–32</div>
+<h2>Five baskets.<br>One point up.</h2>
+<p>Haseeb hit a pull-up. Usman slipped a pass to Rafay. Wasib took the baseline. Then Haseeb stepped back for three and ran down Bhavdeep’s deflection for the lead.</p>
+<button class="cta" id="swingPlay"><svg><use href="#play"/></svg>Watch the 12–0 run</button></div>
+<div class="runFilm"><img width="1280" height="720" loading="lazy" alt="Haseeb steps back against #23" src="haseeb.jpg"></div>
+</section>
+<div class="teamRead"><div><h3>Down 17</h3><p>Unc trailed 27–19 at the break and gave up the first nine points of the second half. Bhavdeep’s steal finally broke the spell. Four players touched the ball before Usman finished at the glass.</p></div>
+<div><h3>Play through the middle</h3><p>Haseeb went 7 for 8 inside the arc. When the help came, he found a teammate for seven baskets. His first three of the night came off the reverse play, with Usman drawing two and finding him across the lane.</p></div>
+<div><h3>One more stop</h3><p>Unc gave the lead back in eight seconds. The Hooperz got to the rim while the defense was still turning around. Next time, send one guard back as soon as the shot goes up and have the first big meet the ball outside the lane.</p></div></div>
+</div>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><i></i>Unc Squad</a>
+<a href="#players">Players</a><a href="#box">Box score</a><a href="reel.mp4" download="Unc Squad highlights.mp4">Save reel</a><a href="events.csv" download="Unc Squad play log.csv">Play log</a><a href="defense.csv" download="Unc Squad defense.csv">Defense log</a><button class="explain">Sources</button></div></footer>
+<dialog id="cinema" aria-labelledby="clipName">
+<div class="dialogBar"><span class="brand"><i></i>Unc Squad</span><span id="counter"></span><button class="icon quit" aria-label="Close video"><svg><use href="#close"/></svg></button></div>
+<div id="screen"><video id="video" playsinline controls preload="auto"></video><span id="buffer" role="status" hidden>Loading film</span></div>
+<div class="under">
+<div class="between"><div class="small" id="clipType"></div><a id="saveClip" class="link" download>Save clip</a></div>
+<h3 id="clipName"></h3><p id="clipNote"></p>
+<div class="tools"><button id="prev" class="icon" aria-label="Previous play"><svg><use href="#skip"/></svg></button><button id="speed">1× speed</button><button id="continuous" aria-pressed="true">Auto next</button><button id="next" class="icon" aria-label="Next play"><svg><use href="#skip"/></svg></button></div>
+<button id="onDeck" hidden><span class="small">Up next</span><b></b><svg><use href="#skip"/></svg></button>
+</div></dialog>
+<dialog id="methods" aria-labelledby="notesTitle"><div class="between"><h2 id="notesTitle">Scoring notes</h2><button class="icon quit" aria-label="Close notes"><svg><use href="#close"/></svg></button></div>
+<p>The gym board and <a href="https://www.ballertv.com/streams/forever-hooperz-vs-unc-squad-20261215014438-t2zc353s" target="_blank" rel="noopener">BallerTV</a> show Unc 56–60. <a target="_blank" rel="noopener" href="https://stats.brodierec.com/games/c802fcf8-355e-4631-913a-dcb21b5962be">Brodie</a> lists a 66–60 win, but its player points add up to 56. No explanation for the extra ten appears on the game sheet.</p>
+<p>We counted 57 on film. At 46:51 and 47:02, both of Usman’s free throws went in. The board moved from 46 to 47. Wasib also made his first free throw at 22:42, where the league has him at 0/2. The film box score and +/− use the visible makes.</p>
+<button class="link" id="verifyFT">Watch the three free throws</button>
+<p>We reviewed the replay from warmups through the final horn at 52:28. Tipoff was at 2:48. The <a target="_blank" rel="noopener" href="https://stats.brodierec.com/teams/unc-squad-6?tab=roster">roster</a> and film show Usman in #24. The game sheet has #15 and lists Wasib as a spare. The Brodie tab shows the published player stats with their game jerseys.</p>
+<p>The remaining tabs show our film counts. Shot zones, minutes, plus/minus and some assignments are estimates. Check the confidence column in each log. We credited the last pass when it directly set up the score.</p>
+<p>Guarded FG uses one defender per attempt, including an identifiable late challenge. When help took over, the helper got the shot. The team total includes all 70 field goals attempted, including 21 open looks. Free throws are separate.</p>
+<p>Grades reflect each player’s role in this game. A means standout, B means solid, C means mixed. NBA comparisons describe one shared skill. Headshots courtesy of NBA.com. Tap a photo for the player’s NBA profile.</p>
+<p>Effective field goal percentage gives extra weight to threes. True shooting includes free throws, using 0.44 attempts per free throw. A dash means no attempts.</p>
+<a href="events.csv" class="link" download="Unc Squad play log.csv">Download the play log with confidence ratings</a></dialog>
+<div id="toast" role="status"></div>
+</body></html>
