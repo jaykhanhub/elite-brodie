@@ -4,9 +4,9 @@ header#top{position:relative;z-index:5}
 .teams summary::-webkit-details-marker{display:none}
 .teams summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin:0 6px;transition:transform .16s}
 .teams[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.clubList{position:absolute;top:calc(100% + 7px);left:0;width:min(290px,100vw - 32px);padding:8px;background:#101924;box-shadow:0 14px 52px #020713a6;border:1px solid #39475e}
-.clubList a{display:flex;align-items:center;gap:12px;padding:10px;min-height:64px}
-.clubList a:is(:focus-visible,:hover){background:#202e42;text-decoration:none}
+.teamMenu{position:absolute;top:calc(100% + 7px);left:0;width:min(290px,100vw - 32px);padding:8px;background:#101924;box-shadow:0 14px 52px #020713a6;border:1px solid #39475e}
+.teamMenu a{display:flex;align-items:center;gap:12px;padding:10px;min-height:64px}
+.teamMenu a:is(:focus-visible,:hover){background:#202e42;text-decoration:none}
 .clubList span{color:var(--muted);font-size:.875rem;line-height:1.2}
 .clubList b{display:block;font:italic 900 1.45rem/1.05 Condensed,sans-serif;text-transform:uppercase;color:var(--paper);margin-bottom:3px}
 .clubList i{display:grid;place-content:center;font:italic 900 1.9rem/1 Condensed,sans-serif;color:var(--ink);width:42px;height:42px;background:#69ff9a;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%)}
@@ -16,3 +16,8 @@ header#top{position:relative;z-index:5}
 @media(max-width:590px){header .charts{display:none}.bar{gap:8px}header nav{gap:14px}}
 @media(max-width:420px){.teams .brand{font-size:1.7rem}header nav{gap:10px}.teams summary::after{margin:0 1px 0 4px;width:7px;height:7px}}
 @media(max-width:365px){header nav a:first-child{display:none}.teams .brand{font-size:1.76rem}}
+.teams .kitPage,.kitTop,footer a.kitFooter:not(.brand){color:var(--green)}
+.teams .kitPage{min-height:50px;margin-top:6px;gap:11px;border-top:1px solid #39475e;font-size:.95rem}
+.kitTop{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.94rem;white-space:nowrap}
+.kitTop svg,.kitPage svg{width:17px;height:17px}
+@media(max-width:990px){.kitTop{display:none}}
