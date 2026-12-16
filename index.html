@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="court.css">
 <script defer src="portraits.js"></script><script defer src="data.js"></script><script defer src="court.js"></script><script defer src="elite.js"></script>
-<link rel="stylesheet" href="team.css">
+<link rel="stylesheet" href="team.css?v=2">
 <script defer src="teams.js"></script>
 </head>
 <body>
@@ -27,9 +27,10 @@
 <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2"/></symbol>
 </defs></svg>
 <header id="top"><div class="wrap bar">
-<details class="teams"><summary class="brand" aria-label="Switch team, Elite selected"><i></i>Elite</summary><div class="clubList"><a href="#top" aria-current="page"><i aria-hidden="true">E</i><span><b>Elite</b>13 Dec 2026 · D5</span></a><a href="unc-squad/"><i aria-hidden="true">U</i><span><b>Unc Squad</b>14 Dec 2026 · D5</span></a></div></details><div class="league">Oakville <b>/</b> D5</div>
+<details class="teams"><summary class="brand" aria-label="Switch team, Elite selected"><i></i>Elite</summary><div class="teamMenu"><div class="clubList"><a href="#top" aria-current="page"><i aria-hidden="true">E</i><span><b>Elite</b>13 Dec 2026 · D5</span></a><a href="unc-squad/"><i aria-hidden="true">U</i><span><b>Unc Squad</b>14 Dec 2026 · D5</span></a></div><a class="kitPage" href="skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the Codex skill</a></div></details><div class="league">Oakville <b>/</b> D5</div>
 <nav><a href="#players">Players</a><a href="#court" class="charts">Shots</a><a href="#box">Box score</a>
 <button id="shareGame" class="icon" aria-label="Share game"><svg><use href="#share"/></svg></button></nav>
+<a class="kitTop" href="skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the skill</a>
 </div></header>
 <div id="quick" inert>
 <div class="wrap">
@@ -82,7 +83,7 @@
 </div>
 </main>
 <footer><div class="wrap"><a class="brand" href="#top"><i></i>Elite</a>
-<a href="#players">Players</a><a href="#box">Box score</a><a href="reel.mp4" download="Elite highlights.mp4">Save reel</a><a href="events.csv" download="Elite play log.csv">Play log</a><a href="defense.csv" download="Elite defense.csv">Defense log</a><button class="explain">Sources</button></div></footer>
+<a href="#players">Players</a><a href="#box">Box score</a><a href="reel.mp4" download="Elite highlights.mp4">Save reel</a><a href="events.csv" download="Elite play log.csv">Play log</a><a href="defense.csv" download="Elite defense.csv">Defense log</a><button class="explain">Sources</button><a class="kitFooter" href="skill/">Get the Codex skill</a></div></footer>
 <dialog id="cinema" aria-labelledby="clipName">
 <div class="dialogBar"><span class="brand"><i></i>Elite</span><span id="counter"></span><button class="icon quit" aria-label="Close video"><svg><use href="#close"/></svg></button></div>
 <div id="screen"><video id="video" playsinline controls preload="auto"></video><span id="buffer" role="status" hidden>Loading film</span></div>
