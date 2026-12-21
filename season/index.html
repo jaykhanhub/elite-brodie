@@ -15,10 +15,11 @@
 <link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../team.css?v=season">
-<link rel="stylesheet" href="season.css">
+<link rel="stylesheet" href="season.css?v=nba">
 <script defer src="../teams.js"></script>
 <script defer src="stats.js"></script>
-<script defer src="season.js"></script>
+<script defer src="matches.js"></script>
+<script defer src="season.js?v=nba"></script>
 </head>
 <body>
 <header id="top"><div class="wrap bar">
@@ -46,7 +47,7 @@
  <div class="between"><h2 id="playersTitle">Player averages</h2><a class="link download" href="averages.csv" download="Elite season.csv">Save CSV ↓</a></div>
  <div class="controls">
   <div role="group" aria-label="Season stats" class="choices"><button aria-pressed="true">Per game</button><button aria-pressed="false">Shooting</button><button aria-pressed="false">Defense</button></div>
-  <p id="guide">Select a player for game logs and film.</p>
+  <p id="guide">Pick a player for NBA comps and film.</p>
  </div>
  <div class="tableWrap" tabindex="0" role="region" aria-label="Season table. Scroll across for more stats."><table id="table" aria-labelledby="playersTitle"></table></div>
  <p id="calc"></p>
