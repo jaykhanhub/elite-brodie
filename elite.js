@@ -270,7 +270,7 @@ function render(n){
       <a class="defLine" href="#coverage" aria-label="Defensive matchups for ${a.name}"><span>Guarded FG</span><b>${stat(s,'DFG')}</b><strong>${stat(s,'DFG%')}</strong><span>DREB <b>${s.DRB}</b></span></a>
       <p class="summary">${a.intro}</p>
       <div class="grades">${a.grades.map((g,i)=>`<a href="#${category[i].toLowerCase()}"><span>${category[i]}</span><b>${g}</b></a>`).join('')}</div>
-      <div class="reportLinks"><a href="#court">Shot chart</a><a href="#matches">NBA comps</a><a href="#box">Full stats</a></div>
+      <div class="reportLinks"><a href="#court">Shot chart</a><a href="#matches">NBA comps</a><a href="#box">Full stats</a><a class="seasonLink" href="season/#${k}">Season</a></div>
     </div>
   </div>
   <div class="block" id="reads"><div class="between"><h2>Film breakdown</h2><span class="numLabel">#${n} &nbsp; ${a.name}</span></div>
@@ -299,6 +299,18 @@ const headings=[
   ['H1','H2','PITP','ORB','DRB','TO','MIN','+/-']
 ];
 const labels={'DFG%':'Opponent field goal percentage','DFG':'Opponent makes and attempts','MISS':'Opponent misses','D2':'Opponent two-point makes and attempts','D3':'Opponent three-point makes and attempts','PITP':'Points in the paint','H1':'First half points','H2':'Second half points','MIN':'Estimated minutes','+/-':'Estimated plus/minus','TS%':'True shooting','eFG%':'Effective field goal percentage','PF':'Personal fouls','ORB':'Offensive rebounds','DRB':'Defensive rebounds'};
+// Keep FG allowed on all possessions separate from primary-defender results.
+function shootingAllowed(attempts){
+  const made = list=>list.reduce((sum,x)=>sum+x.m,0);
+  const split = v=>{
+    const list=attempts.filter(x=>x.v===v);
+    return made(list)+'/'+list.length;
+  };
+  const makes=made(attempts);
+  return {DFGM:makes,DFGA:attempts.length,'DFG%':attempts.length?100*makes/attempts.length:null,
+    MISS:attempts.length-makes,D2:split(2),D3:split(3)};
+}
+const defended=shootingAllowed(window.ELITE.guard.filter(x=>x.n!=null));
 function drawTable(){
   const keys=headings[boxTab];
   const value=l=>['D2','D3'].includes(sortKey)?parseInt(l[sortKey]):sortKey==='MIN'?l.MIN.split(':').reduce((a,v)=>a*60+Number(v),0):l[sortKey]??l[sortKey+'M']??null;
@@ -310,7 +322,8 @@ function drawTable(){
   const cells=l=>keys.map(k=>`<td class="${k===sortKey?'focus':''}">${stat(l,k)}</td>`).join('');
   $('#table').innerHTML=`<thead><tr><th>Player</th>${keys.map(k=>`<th ${k===sortKey?'aria-sort="'+(direction===1?'ascending':'descending')+'"':''}><button data-stat="${k}" title="${labels[k]||k}">${k}</button></th>`).join('')}</tr></thead>
     <tbody>${list.map(n=>`<tr class="${n===active?'chosen':''}"><th scope="row"><a href="#${personId(n)}"><span>${n}</span>${people[n].name}</a></th>${cells(people[n].line)}</tr>`).join('')}</tbody>
-    <tfoot><tr><th scope="row">Elite</th>${cells(team)}</tr></tfoot>`;
+    <tfoot><tr><th scope="row">${boxTab===2?'All shots':'Elite'}</th>${cells(team)}</tr>
+    ${boxTab===2?`<tr class="guardedTotal"><th scope="row">Guarded</th>${cells(defended)}</tr>`:''}</tfoot>`;
   $$('[data-stat]').forEach(b=>b.onclick=()=>{
     direction=b.dataset.stat===sortKey?-direction:-1;
     sortKey=b.dataset.stat;drawTable();
@@ -334,7 +347,7 @@ function path(n,to='players'){
   return '#'+personId(n)+(to==='players'?'':'/'+to);
 }
 function refreshLinks(){
-  for(const a of document.querySelectorAll('header nav a, .grades a, .defLine, .reportLinks a, footer a[href^="#"]:not(.brand), #quick nav a')){
+  for(const a of document.querySelectorAll('header nav a, .grades a, .defLine, .reportLinks a[href^="#"], footer a[href^="#"]:not(.brand), #quick nav a')){
     const to=a.dataset.page||a.hash.slice(1).split('/').at(-1);
     a.dataset.page=to;
     a.setAttribute('href',path(active,to));

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elite | Season averages · Winter 2027</title>
+<meta name="description" content="Elite in Oakville D5. Compare per-game numbers, shot splits and defensive matchups. Open a player to jump back into the film.">
+<meta property="og:title" content="Elite · Season averages">
+<meta property="og:description" content="Winter 2027 · Oakville D5. Team numbers, player averages and every game on film.">
+<meta property="og:url" content="https://jaykhanhub.github.io/elite-brodie/season/">
+<meta property="og:image" content="https://jaykhanhub.github.io/elite-brodie/season/wing.jpg">
+<meta name="theme-color" content="#0a0f18">
+<link rel="icon" href="../elite.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../team.css?v=season">
+<link rel="stylesheet" href="season.css">
+<script defer src="../teams.js"></script>
+<script defer src="stats.js"></script>
+<script defer src="season.js"></script>
+</head>
+<body>
+<header id="top"><div class="wrap bar">
+<details class="teams"><summary class="brand" aria-label="Switch team, Elite selected"><i></i>Elite</summary><div class="teamMenu"><div class="clubList"><a href="#top" aria-current="page"><i aria-hidden="true">E</i><span><b>Elite</b>Winter 2027 · D5</span></a><a href="../unc-squad/"><i aria-hidden="true">U</i><span><b>Unc Squad</b>14 Dec 2026 · D5</span></a></div><a class="kitPage" href="../skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the Codex skill</a></div></details><div class="league">Oakville <b>/</b> D5</div>
+<nav><a class="seasonHome" href="#avgTitle">Team</a><a class="seasonHome" href="#averages">Players</a><a class="seasonSave" href="averages.csv" download="Elite season.csv">Save CSV ↓</a></nav>
+<a class="kitTop" href="../skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the skill</a>
+</div></header>
+<div class="gameDates" role="navigation" aria-label="Elite games"><div class="wrap"><b>Elite games</b><a href="../"><time datetime="2026-12-13">Dec 13</time>vs CLK Steppers</a><a href="../ballerz/"><time datetime="2026-12-20">Dec 20</time>vs 9-5 Ballerz</a><a aria-current="page" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12h5v10H2zM10 3h5v19h-5zM18 7h5v15h-5z"/></svg>Season</a></div></div>
+<main>
+<section class="banner" aria-label="Elite record">
+ <div class="wrap mast">
+  <div class="record">
+   <p>Oakville D5 <i></i> Winter 2027</p>
+   <h1>Elite <strong id="record"></strong></h1>
+  </div>
+  <div class="results" id="results"></div>
+ </div>
+</section>
+<div class="wrap">
+<section class="teamAverages" aria-labelledby="avgTitle">
+ <div class="between"><h2 id="avgTitle">Team averages</h2><span id="scope"></span></div>
+ <div class="strip" id="teamStrip"></div>
+</section>
+<section id="averages" aria-labelledby="playersTitle">
+ <div class="between"><h2 id="playersTitle">Player averages</h2><a class="link download" href="averages.csv" download="Elite season.csv">Save CSV ↓</a></div>
+ <div class="controls">
+  <div role="group" aria-label="Season stats" class="choices"><button aria-pressed="true">Per game</button><button aria-pressed="false">Shooting</button><button aria-pressed="false">Defense</button></div>
+  <p id="guide">Select a player for game logs and film.</p>
+ </div>
+ <div class="tableWrap" tabindex="0" role="region" aria-label="Season table. Scroll across for more stats."><table id="table" aria-labelledby="playersTitle"></table></div>
+ <p id="calc"></p>
+</section>
+<details class="source"><summary>How we count</summary><p>We use the film score for each game. Players average only the games they played. Minutes and plus/minus are estimates. Shooting percentages use total makes and attempts. Guarded attempts go to one identifiable defender, including a helper who takes over. Open shots count only toward the opponent total.</p><p>Each game report includes its scoring checks, a shot log and the film behind every matchup.</p></details>
+</div>
+</main>
+<dialog aria-labelledby="playerName" id="player"><div id="card"></div></dialog>
+</body></html>
