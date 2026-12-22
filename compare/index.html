@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../elite.svg">
 <link rel="preload" href="../fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=wins">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,7 +22,8 @@
  <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
- <symbol id="pick" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+ <symbol id="tick" viewBox="0 0 16 16"><path d="M2.5 8.4 6.2 12 13.6 4"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v2a6 6 0 0 0 6 6m10-8h4v2a6 6 0 0 1-6 6M12 14v6m-5 1h10"/></symbol>
 </svg>
 <header><div class="shell bar">
  <a class="brand" href="../"><i aria-hidden="true"></i>Brodie</a>
@@ -46,15 +47,15 @@
   </section>
   <div id="datePickers" hidden></div>
   <div id="pinned">
-   <div id="mini"></div>
-   <div class="filters" role="group" aria-label="Stat category">
+    <div class="filters" role="group" aria-label="Stat category">
     <button data-view="box">Box score</button><button data-view="shooting">Shooting</button><button data-view="defense">Defense</button><button data-view="splits">Splits</button><button data-view="grades">Grades</button>
    </div>
+   <div id="mini" role="group" aria-label="Stats won in this section"></div>
   </div>
   <div id="numbers"></div>
   <div class="tools"><button id="export"><svg><use href="#download"/></svg>Save all stats</button><details><summary>How we count</summary>
    <p>These numbers come from game film. Per-game averages use appearances only. Shooting percentages pool makes and attempts. A dash means no attempts or no data. Minutes and plus/minus are estimates.</p>
-   <p>A triangle marks the better value. Lower is better for turnovers, fouls and opponent shooting. We leave attempts and playing time unranked. Bars compare the two values on each row.</p>
+   <p>Each checked stat counts as one win in this section. Ties, missing data, attempts, makes allowed, minutes and games played stay out of the score. Lower wins for turnovers, fouls and opponent shooting percentages. Guarded twos and threes use makes divided by attempts.</p>
    <p>Guarded shots go to one defender at release. Open looks and unclear assignments stay with the team. Grades are film judgments. Select a game to see the individual marks.</p>
   </details></div>
   <section id="reports" aria-label="Player profiles"></section>
@@ -71,5 +72,5 @@
 <script>clubs.unc={name:'Unc Squad',folder:'unc-season',season:window.season,games:[]};</script>
 <script src="stats.js"></script>
 <script src="jersey.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=wins"></script>
 </body></html>
