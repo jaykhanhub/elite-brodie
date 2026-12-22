@@ -1,0 +1,172 @@
+.banner{position:relative;isolation:isolate;background:#0c1221;border-bottom:1px solid #344052;overflow:hidden}
+.banner::before,.banner::after{content:"";position:absolute;inset:0;z-index:-1}
+.banner::before{background:url(wing.jpg) no-repeat calc(50% - min(17vw,238px)) 27% / min(76vw,1070px) auto;mask-image:linear-gradient(to left,transparent,#000 11% 70%,transparent 92%);filter:grayscale(1) contrast(1.18);opacity:.94}
+.banner::after{background:linear-gradient(110deg,#0c1221 21%,#0c1221db 34%,#28135529 53%,#0c1221 68%),linear-gradient(0deg,#0c1221b8,transparent 73%)}
+.mast{display:flex;align-items:center;justify-content:space-between;min-height:clamp(210px,19vw,284px);padding:26px 0}
+.record p,.teamAverages .between span,.strip span,.cardHead small,.logRow small{text-transform:uppercase;letter-spacing:.09em;font:800 .85rem/1 Barlow,sans-serif;color:#bdcbe0}
+.record p{display:flex;align-items:center;gap:11px;letter-spacing:.14em}
+.record p i{width:4px;height:11px;background:var(--green);transform:skew(-18deg)}
+.record h1{display:flex;align-items:baseline;gap:.2em;font:italic 900 clamp(3.8rem,7vw,7rem)/.96 Condensed,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:6px 0}
+.record h1 strong{font-weight:900;color:var(--green)}
+.results{width:32%;min-width:326px;display:grid;gap:5px}
+.results a{display:grid;grid-template-columns:56px 1fr 18px 54px 11px;gap:6px;align-items:center;padding:12px 14px;background:#121a2be8;border-left:3px solid var(--green);min-height:56px}
+.results time,.results i{color:#b8c6de;font-size:.925rem}
+.results strong,.openFilm{color:var(--green)}
+.results span{font:700 1.4rem/1 Condensed,sans-serif;white-space:nowrap;text-align:center}
+.results i{font:500 1.4rem/1 Barlow,sans-serif}
+.results a:hover,.logRow[href]:hover{background:#20304c;text-decoration:none}
+.teamAverages,#averages{margin-top:clamp(32px,3.2vw,50px)}
+.teamAverages h2,#playersTitle{font-size:clamp(2rem,3.1vw,2.75rem)}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);text-align:center}
+.teamAverages .strip{background:linear-gradient(105deg,#181e34 0%,#111a2c 76%);border-block:1px solid var(--line);padding:19px 0 17px;margin-top:16px}
+.strip div+div{border-left:1px solid #324056}
+.strip b{font:400 clamp(1.8rem,3.3vw,2.9rem)/1.1 Anton,sans-serif;letter-spacing:.005em}
+.strip span{display:block;font-size:.8rem;letter-spacing:.055em;margin-top:8px}
+.strip div:first-child b{color:var(--green)}
+#teamStrip div:last-child b{color:#c7b4ff}
+.controls,.choices{display:flex;align-items:center}
+.controls{justify-content:space-between;gap:12px;margin:16px 0}
+.choices{background:#131c2a;gap:3px;padding:3px;border:1px solid #263247}
+.choices button{min-height:44px;flex:1;white-space:nowrap;font-size:.94rem;color:#bfcee1;padding:0 22px}
+.choices [aria-pressed=true]{color:var(--ink);background:var(--green)}
+.choices [aria-pressed=false]:hover{background:#22334c}
+.controls p,#calc,.source{font-size:.95rem;color:#b2bfd2}
+#table tbody th span{color:#b7a2f0;font-size:1.1rem;width:28px}
+#table tbody th a{gap:5px}
+#table tbody th a::after{content:'›';color:var(--green);font:800 1.2rem Barlow,sans-serif;margin-left:auto;padding-left:6px}
+#table thead th:first-child{z-index:2}
+#table th button{text-align:right}
+#table tr td.focus{background:#11312761}
+#table tfoot th{color:var(--green)}
+#table tbody tr:nth-child(even) td:not(.focus),#table tbody tr:nth-child(even) th{background:#0e1520}
+#table th a:hover,.gameDates a:hover{text-decoration:none}
+#calc{margin:14px 0 24px}
+.source{border-top:1px solid #293347;padding-bottom:56px;max-width:76ch}
+.source summary{padding-block:15px;color:#dbcfff}
+.source p+p{margin-top:10px}
+.seasonHome{display:flex!important}
+.seasonSave{color:var(--green)}
+@media(min-width:741px){#averages .download{display:none}}
+@media(max-width:740px){header nav .seasonSave{display:none}}
+#player{width:min(92vw,530px);max-width:100vw;background:#101828;border-color:#526184;box-shadow:0 14px 80px #000b}
+#player::backdrop{background:#030810de;backdrop-filter:blur(7px)}
+.cardHead{display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;background:linear-gradient(106deg,#30185f,#6845bb);padding:32px 26px 25px;overflow:hidden}
+.cardHead:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(112deg,transparent 0 8px,#fff1 8px 10px);clip-path:polygon(65% 0,100% 0,100% 100%,52% 100%);z-index:-1}
+.cardHead:after{content:'';position:absolute;left:0;bottom:0;width:37%;height:5px;background:var(--green);transform:skew(-23deg)}
+.cardHead small{color:#e1dafa}
+.cardHead h2{font-size:clamp(2.4rem,10vw,4.1rem);margin:6px 0 0}
+.jersey{font:italic 900 clamp(2.6rem,13vw,5.1rem)/1 Condensed;color:var(--green);margin-right:22px}
+.exit{width:44px;height:44px;position:absolute;right:0;top:0;font-size:1.75rem;line-height:1}
+.exit:focus:not(:focus-visible){outline:0}
+.cardBody{padding:24px}
+.cardBody .strip{grid-template-columns:repeat(5,1fr)}
+.cardBody .strip b{font-size:clamp(1.5rem,6.3vw,2.2rem)}
+.splits{margin:22px 0;background:#172235;padding:7px 16px}
+.splits>div{display:grid;grid-template-columns:1fr 65px 72px;align-items:center;min-height:36px}
+.splits>div+div,.logRow+.logRow{border-top:1px solid #303b4d}
+.splits span{color:#cfdaee}
+.splits b,.splits strong{text-align:right}
+.splits>div:last-child b{color:#c7b4ff}
+.logRow{display:grid;grid-template-columns:1fr repeat(3,48px) 60px;align-items:center;text-align:center;min-height:64px;font-variant-numeric:tabular-nums}
+.logRow small{font-size:.78rem;letter-spacing:.05em}
+.logRow .gameID,.logRow h3{text-align:left}
+.logRow h3{font-size:1.6rem}
+.gameID small{display:block;margin-bottom:4px}
+.heading{min-height:44px}
+.inactive{color:#9aa9bf}
+.inactive>span:last-child{grid-column:2/-1;text-align:right}
+.openFilm{text-align:right}
+@media(max-width:900px){
+ .results{min-width:277px}
+ .results a{grid-template-columns:46px 1fr 15px 48px 9px;padding:8px 9px;font-size:.94rem}
+ .results time{font-size:.81rem}
+ .results span{font-size:1.2rem}
+ .banner::before{background-position:calc(50% - 18vw) 26%}
+ .strip span{font-size:.74rem}
+ .choices button{padding-inline:15px}
+}
+@media(max-width:720px){
+ .mast{display:block;padding:27px 0 15px}
+ .banner::before{mask-image:none;background-position:60% 36%;background-size:max(100%,476px) auto}
+ .banner::after{background:linear-gradient(105deg,#0c1221ef 2%,#0c1221ca 34%,#28135522 77%),linear-gradient(0deg,#0c1221cb 0%,transparent 80%)}
+ .results{margin-top:22px;width:100%;min-width:0;gap:3px}
+ .results a{min-height:44px;grid-template-columns:51px 1fr 20px 52px 10px;background:#101927eb;padding-inline:12px}
+ .record h1{font-size:clamp(2.6rem,12.1vw,5rem)}
+ .record p{font-size:.74rem;letter-spacing:.09em;gap:8px}
+ .teamAverages .strip{grid-template-columns:repeat(3,1fr);row-gap:20px;padding:16px 0}
+ .strip div:nth-child(4){border-left:0}
+ .cardBody .strip div:nth-child(4){border-left:1px solid #324056}
+ .teamAverages .between span{font-size:.73rem;letter-spacing:.02em}
+ .controls{display:block;margin:12px 0}
+ .controls p{margin:10px 0 0;font-size:.875rem}
+ .choices button{padding-inline:6px;font-size:.9rem}
+ #table th button{padding-inline:9px}
+ #table th,#table td{font-size:.92rem;padding-inline:8px}
+ #table thead th:first-child{font-size:.8rem}
+ #table tbody th a{gap:0}
+ #table tbody th span{width:22px;font-size:1rem}
+ #table th a{min-width:92px}
+ .download{font-size:.82rem}
+ .logRow{grid-template-columns:1fr repeat(3,36px) 50px;font-size:.93rem}
+ .cardBody{padding:20px 14px 12px}
+ .cardHead{padding:31px 15px 21px}
+ .cardHead h2{font-size:clamp(2.4rem,11vw,4rem)}
+}
+@media(max-width:380px){
+ .teamAverages h2,#playersTitle{font-size:1.72rem}
+ .teamAverages .between span{font-size:.68rem}
+ .strip span{font-size:.67rem}
+ .strip b{font-size:1.65rem}
+ #table th button{padding-inline:6px}
+ .logRow{grid-template-columns:1fr repeat(3,32px) 43px;font-size:.87rem}
+ .logRow small{font-size:.72rem}
+ .cardBody{padding-inline:10px}
+ .jersey{margin-right:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #player[open]{animation:rise .18s cubic-bezier(.16,.8,.3,1)}
+ .results a{transition:background .16s,transform .16s}
+ .results a:hover{transform:translateX(-4px)}
+ @keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+}
+.cardTabs{display:flex;gap:8px;margin-top:18px;border-bottom:1px solid #39415a}
+.cardTabs button{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;height:50px;border-bottom:3px solid transparent;color:#bfccdf;font-size:1rem}
+.cardTabs button[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#17263a}
+.cardTabs button span{display:flex}
+.cardTabs img{width:31px;height:31px;border-radius:50%;object-fit:cover;background:#7354bc;border:1px solid #30294b}
+.cardTabs img+img{margin-left:-10px}
+#statsPanel .splits{margin-top:16px}
+#sample{font-weight:800;color:#bac9e0;margin:16px 0 12px;font-size:.87rem}
+#nbaPanel article{display:grid;grid-template-columns:105px 1fr;align-items:start;gap:16px}
+#nbaPanel article+article{padding-top:16px;margin-top:14px;border-top:1px solid #354256}
+#nbaPanel .photo{display:flex;align-items:flex-end;background:linear-gradient(113deg,#493198,#241c42 76%,#5d429e 76% 79%,#312252 79%);aspect-ratio:.91;overflow:hidden;border-bottom:3px solid var(--purple)}
+#nbaPanel .photo img{height:96%;width:100%;object-fit:cover;object-position:50% 32%}
+#nbaPanel small,#seasonSubject{display:block;color:var(--purple);text-transform:uppercase;font-weight:800;font-size:.8rem;letter-spacing:.05em;line-height:1.2}
+#nbaPanel h3,#playTitle{font-size:1.75rem;margin:5px 0 7px}
+#nbaPanel article p,#playDetail{font-size:.98rem;line-height:1.32;color:#d6e0ef}
+.playDates{display:flex;gap:7px;margin-top:11px}
+.playDates button,#backToComps{display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:44px;font-size:.93rem;color:var(--green)}
+.playDates button{background:#1e3042;min-width:93px;padding:0 12px}
+.playDates button:hover{background:#283f55}
+.playDates i{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#seasonVideo{display:block;aspect-ratio:16/9;background:#000;width:100%;margin:6px 0 16px}
+#filmPanel #switchFilm button{width:100%}
+#card .cardHead{padding-block:21px 17px}
+#card .cardBody{padding-block:18px}
+@media(max-width:520px){
+ #nbaPanel article{grid-template-columns:clamp(69px,20vw,96px) 1fr;gap:11px}
+ #nbaPanel h3{font-size:1.53rem}
+ #nbaPanel article p{font-size:.91rem}
+ #nbaPanel small{font-size:.73rem;letter-spacing:.025em}
+ .playDates button{flex:1;min-width:0;font-size:.875rem;padding:0 6px}
+ .cardTabs button{font-size:.93rem}
+ .cardTabs img{height:26px;width:26px}
+ .cardTabs{margin-top:12px;gap:4px}
+ #card .cardHead{padding-block:26px 17px}
+ #card .cardBody{padding-block:15px}
+ #nbaPanel article+article{margin-top:12px;padding-top:12px}
+}
+@media(max-width:368px){.cardTabs button{font-size:.87rem;gap:5px}#nbaPanel article{gap:9px}#nbaPanel h3{font-size:1.37rem}}
+
+.results a:has(.loss){border-color:#ff997e}.results strong.loss{color:#ff997e}
+@media(max-width:380px){.results{min-width:0;width:100%}.results a{grid-template-columns:44px 1fr 13px 46px 8px;padding-inline:7px;gap:4px;font-size:.83rem}.results span{font-size:1.03rem}.logRow .gameID{font-size:.88rem}}

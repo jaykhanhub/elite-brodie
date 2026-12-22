@@ -255,7 +255,7 @@ function render(n){
       <a class="defLine" href="#coverage" aria-label="Defensive matchups for ${a.name}"><span>Guarded FG</span><b>${stat(s,'DFG')}</b><strong>${stat(s,'DFG%')}</strong><span>DREB <b>${s.DRB}</b></span></a>
       <p class="summary">${a.intro}</p>
       <div class="grades">${a.grades.map((g,i)=>`<a href="#${category[i].toLowerCase()}"><span>${category[i]}</span><b>${g}</b></a>`).join('')}</div>
-      <div class="reportLinks"><a href="#court">Shot chart</a><a href="#matches">NBA comps</a><a href="#box">Full stats</a></div>
+      <div class="reportLinks"><a href="#court">Shot chart</a><a href="#matches">NBA comps</a><a href="#box">Full stats</a><a class="seasonLink" href="../unc-season/#${k}">Season</a></div>
     </div>
   </div>
   <div class="block" id="reads"><div class="between"><h2>Film breakdown</h2><span class="numLabel">#${n} &nbsp; ${a.name}</span></div>
@@ -310,7 +310,7 @@ $$('.tabs button').forEach((b,i)=>b.onclick=()=>{
   boxTab=i;sortKey=headings[i][0];direction=i===2?1:-1;
   $('.scoreTabs span').textContent=i===4?'Brodie player totals · As published':i===2?'Opponent shooting · Team includes all shots':'Film stats · Tap a name for the report';
   $$('.tabs button').forEach((v,j)=>v.setAttribute('aria-pressed',i===j));
-  $('.fine span').textContent=i===4?'Brodie lists Usman as #15 and Wasib as a spare. The jerseys here match the film.':window.ELITE.fine;
+  $('.fine span').textContent=i===4?'League stats use the published totals. Jersey numbers follow the film.':window.ELITE.fine;
   drawTable();$('.tableWrap').scrollLeft=0;
   if(location.hash.includes('/box')){try{history.replaceState(null,'',path(active,'box')+'/'+b.textContent.toLowerCase())}catch{}}
 });
@@ -324,7 +324,7 @@ function path(n,to='players'){
   return '#'+personId(n)+(to==='players'?'':'/'+to);
 }
 function refreshLinks(){
-  for(const a of document.querySelectorAll('header nav a, .grades a, .defLine, .reportLinks a, footer a[href^="#"]:not(.brand), #quick nav a')){
+  for(const a of document.querySelectorAll('header nav a, .grades a, .defLine, .reportLinks a[href^="#"], footer a[href^="#"]:not(.brand), #quick nav a')){
     const to=a.dataset.page||a.hash.slice(1).split('/').at(-1);
     a.dataset.page=to;
     a.setAttribute('href',path(active,to));
