@@ -21,3 +21,26 @@ header#top{position:relative;z-index:5}
 .kitTop{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.94rem;white-space:nowrap}
 .kitTop svg,.kitPage svg{width:17px;height:17px}
 @media(max-width:990px){.kitTop{display:none}}
+.gameDates{background:#101823;border-bottom:1px solid #2d374b}
+.gameDates .wrap{display:flex;align-items:center;gap:20px}
+.gameDates b{font:800 .78rem Barlow,sans-serif;text-transform:uppercase;color:#a5b3c8;letter-spacing:.11em}
+.gameDates a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 10px;color:#d0d9e7;font:800 .94rem Barlow,sans-serif}
+.gameDates a[aria-current]{background:#162333;color:#fff;box-shadow:inset 0 -3px #69ff9a}
+.gameDates time{color:#b3c0d3;font-weight:500}
+.gameDates a[aria-current] time,.gameDates a:hover{color:#69ff9a}
+.gameDates svg{width:16px;height:16px}
+.gameDates a:last-child{color:var(--green);margin-left:auto}
+.gameDates a:hover{text-decoration:none;background:#1b2a40}
+.reportLinks a.seasonLink{color:#d1bfff}
+@media(max-width:785px){.gameDates b{display:none}.gameDates .wrap{gap:5px}.gameDates a{padding:0 6px}}
+@media(max-width:600px){
+ .gameDates .wrap{gap:0;width:100%}
+ .gameDates a{flex:1;flex-direction:column;line-height:1.08;gap:3px;padding:7px 0 10px;font-size:.91rem;white-space:nowrap}
+ .gameDates a:last-child{flex:.72;flex-direction:row;gap:6px;padding-inline:4px}
+ .gameDates time{font-size:.8rem}
+ .reportLinks{gap:4px}
+ .reportLinks a{font-size:clamp(.74rem,3.4vw,.875rem);white-space:nowrap}
+}
+@media(max-width:368px){.gameDates a{font-size:.82rem}.gameDates a:last-child{flex:.75}.gameDates svg{width:13px}.reportLinks a{font-size:.72rem}}
+#table tfoot .guardedTotal>*{background:#171d30;color:#d1bfff;border-top:1px solid #39415a}
+#table tfoot .guardedTotal th{color:#dacaff}
