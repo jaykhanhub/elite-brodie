@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e17">
+<title>League Leaders | Brodie</title>
+<meta name="description" content="Rank Elite and Unc Squad by season averages, totals and single-game performances. Watch highlights or compare any two players.">
+<link rel="icon" href="../elite.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="source.js"></script>
+<script defer src="../compare/jersey.js"></script>
+<script defer src="rank.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.5 10.5l7-4M8.5 13.5l7 4"/></symbol>
+ <symbol id="duel" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
+ <symbol id="crown" viewBox="0 0 28 23"><path d="M2 5l6 5 6-8 6 8 6-5-3 12H5L2 5Zm3 16h18"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="down" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></symbol>
+</svg>
+<header><div class="shell top">
+ <a href="../index.html" class="brand"><i></i>Brodie</a>
+ <nav><a href="../season/index.html">Elite</a><a href="../unc-season/index.html">Unc Squad</a><a href="../compare/index.html">Compare</a></nav>
+ <button id="shareBtn" aria-label="Share rankings" disabled><svg><use href="#share"/></svg><span>Share</span></button>
+</div></header>
+<main class="shell">
+ <div class="heading">
+  <h1>League <em>Leaders</em></h1>
+  <div class="modes" role="group" aria-label="Rank by">
+   <button data-mode="avg" aria-pressed="true">Per game</button>
+   <button data-mode="total" aria-pressed="false">Totals</button>
+   <button data-mode="game" aria-pressed="false">Single games</button>
+  </div>
+ </div>
+ <div id="loading" role="status">Loading standings…</div>
+ <noscript>Enable JavaScript to see the standings.</noscript>
+ <div id="loaded" hidden>
+  <p id="notice" hidden></p>
+  <div class="toolbar">
+   <div id="shortcuts" role="group" aria-label="Popular stats"></div>
+   <label class="field metric"><select id="stat" aria-label="Choose any stat"></select><svg><use href="#down"/></svg></label>
+   <label class="field"><select id="team" aria-label="Filter team"></select><svg><use href="#down"/></svg></label>
+   <label class="field games" hidden><select id="game" aria-label="Filter game"></select><svg><use href="#down"/></svg></label>
+  </div>
+  <div class="board">
+   <aside id="featured" aria-label="Selected performance"></aside>
+   <section id="rankings" aria-labelledby="metricName">
+    <div class="listTitle"><div><h2 id="metricName"></h2><span id="direction"></span></div><span id="sample"></span></div>
+    <div class="head grid" aria-hidden="true"><span>Rank</span><span>Player</span><span id="context">GP</span><span id="unit"></span></div>
+    <div id="standings" role="group" aria-label="Select a player to see their card"></div>
+    <div class="tools"><button id="csv"><svg><use href="#save"/></svg>Save CSV</button><details><summary>How rankings work</summary>
+    <p>Per game counts only games played. Percentages use combined makes and attempts. There’s no minimum sample. A dash means no attempts or missing data.</p>
+    <p>Equal displayed values share a rank. Lower turnovers, fouls and guarded shooting percentages rank first. Attempt and make counts show volume. Defensive marks are averaged across appearances.</p>
+    <p>Single games lists every player performance. Select a matchup to see just that game. Counts come from film review. Minutes and plus/minus are estimates.</p>
+    </details></div>
+   </section>
+  </div>
+ </div>
+ <span class="sr" aria-live="polite" id="summary"></span>
+</main>
+<dialog id="cinema" aria-labelledby="filmTitle">
+ <div class="filmBar"><h2 id="filmTitle"></h2><button aria-label="Close highlights" id="close"><svg><use href="#x"/></svg></button></div>
+ <video id="vid" controls playsinline preload="none"></video><div id="playlist"></div>
+</dialog>
+<div id="toast" role="status"></div>
+</body></html>

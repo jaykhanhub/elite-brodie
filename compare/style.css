@@ -304,3 +304,23 @@ tr[data-winner=tie] .rail i,tr[data-winner=none] .rail i{background:#8594ab}
 @media(max-width:380px){
   tr[data-key$="%"] .rail{visibility:hidden}
 }
+nav .rankNav{color:#ffda7d}
+.official{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 9px #060c18a3);transition:transform .25s var(--ease)}
+.official+.kit{display:none}
+@media(min-width:721px){
+ .image:has(.official){height:99%;top:1%;right:2%;width:46%}
+ .right .image:has(.official){right:auto;left:2%}
+}
+@media(hover:hover){.selectPlayer:hover .official{transform:scale(1.04)}}
+@media(max-width:720px){
+ .official{mask-image:linear-gradient(black 80%,transparent 99%)}
+ .image:has(.official){width:82%;height:59%;top:1%}
+ #shareBtn{width:32px;font-size:0;gap:0}
+ nav{margin-left:14px;gap:12px}
+}
+@media(max-width:380px){
+ .brand{font-size:1.12rem}
+ .brand i{width:15px;margin-right:4px;height:14px}
+ nav{gap:8px;font-size:.78rem;margin-left:9px}
+ #shareBtn{width:27px}
+}

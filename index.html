@@ -18,8 +18,12 @@
 <script defer src="portraits.js"></script><script defer src="data.js"></script><script defer src="court.js"></script><script defer src="elite.js?v=season"></script>
 <link rel="stylesheet" href="team.css?v=season">
 <script defer src="teams.js"></script>
-<link rel="stylesheet" href="compare/links.css">
+<link rel="stylesheet" href="compare/links.css?v=leaders">
 <script defer src="compare/links.js"></script>
+<link rel="stylesheet" href="leaders/preview.css">
+<script defer src="leaders/source.js"></script>
+<script defer src="leaders/rank.js"></script>
+<script defer src="leaders/preview.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -34,7 +38,7 @@
 <button id="shareGame" class="icon" aria-label="Share game"><svg><use href="#share"/></svg></button></nav>
 <a class="kitTop" href="skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the skill</a>
 </div></header>
-<div class="gameDates" role="navigation" aria-label="Elite games"><div class="wrap"><b>Elite games</b><a aria-current="page" href="#top"><time datetime="2026-12-13">Dec 13</time>vs CLK Steppers</a><a href="ballerz/"><time datetime="2026-12-20">Dec 20</time>vs 9-5 Ballerz</a><a href="season/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12h5v10H2zM10 3h5v19h-5zM18 7h5v15h-5z"/></svg>Season</a><a class="compareNav" href="compare/" data-team="elite"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>Compare</a></div></div>
+<div class="gameDates" role="navigation" aria-label="Elite games"><div class="wrap"><b>Elite games</b><a aria-current="page" href="#top"><time datetime="2026-12-13">Dec 13</time><span class="opponent"><span class="versusWord">vs </span>CLK Steppers</span></a><a href="ballerz/"><time datetime="2026-12-20">Dec 20</time><span class="opponent"><span class="versusWord">vs </span>9-5 Ballerz</span></a><a href="season/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12h5v10H2zM10 3h5v19h-5zM18 7h5v15h-5z"/></svg>Season</a><a class="compareNav" href="compare/" data-team="elite"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>Compare</a><a class="rankNav" href="leaders/"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M2 5l6 5 6-8 6 8 6-5-3 13H5L2 5ZM5 22h18"/></svg>Leaders</a></div></div>
 <div id="quick" inert>
 <div class="wrap">
   <a class="brand" href="#top" aria-label="Back to score"><i></i>Elite</a>
@@ -60,6 +64,12 @@
 </div>
 <button class="cta" id="watch"><svg><use href="#play"/></svg>Watch the reel <span>0:49</span></button>
 </div></div></section>
+<section id="leagueStrip" aria-label="Season leaders per game">
+ <div class="wrap">
+  <a class="leaderTitle" href="leaders/"><svg aria-hidden="true" viewBox="0 0 28 26"><path d="M2 5l6 5 6-8 6 8 6-5-3 13H5L2 5Zm3 18h18"/></svg><span>League Leaders <em>All rankings →</em></span></a>
+  <div class="miniLeaders"></div>
+ </div>
+</section>
 <div class="wrap">
 <section id="players">
 <div class="between"><h2>Choose a player</h2><button class="sharePerson link" aria-label="Share player"><svg><use href="#share"/></svg><span>Share player</span></button></div>

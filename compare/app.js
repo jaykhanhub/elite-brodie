@@ -153,13 +153,17 @@ function renderTable(){
   $('#numbers').innerHTML='<table aria-label="'+title+'">'+head+'<tbody>'+rows.map(r=>row(r,both)).join('')+'</tbody></table>'+gradeNote;
   $('#status').textContent=pair.map(p=>p.name+', '+teamName(p)).join(' versus ')+'. '+title+'. '+tally;
 }
+function portrait(p){
+  return p.photo?'<img class="official" alt="" src="'+escapeHtml('../'+p.photo)+'">':'';
+}
+document.addEventListener('error',e=>{if(e.target.matches?.('img.official'))e.target.remove()},true);
 function renderSide(i){
   const p=pair[i], name=p.name, side=visual[i];
   const tag='<span class="tag">'+teamName(p)+' <em>#'+p.jersey+'</em></span>';
   const change='<span class="playerName">'+name+icon('down')+'</span>';
   const date=mode==='game'?selectedGames(i)[0].match.day:count(p.games.length);
   $('#'+side).innerHTML='<button class="selectPlayer" data-side="'+i+'" aria-haspopup="dialog" aria-label="Change '+side+' player, '+name+' '+nameTag(p)+'">'+
-    '<span class="image">'+uniform(p,side)+'</span><span class="identity">'+tag+change+'</span></button>'+
+    '<span class="image">'+portrait(p)+uniform(p,side)+'</span><span class="identity">'+tag+change+'</span></button>'+
     '<div class="under"><button class="watch" data-film="'+i+'" aria-label="Watch '+name+' '+nameTag(p)+' highlights">'+icon('play')+'Film</button><span>'+date+'</span></div>';
 }
 function renderDates(){
