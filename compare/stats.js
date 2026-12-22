@@ -1,5 +1,6 @@
 // Each team owns its jerseys. A player's season log lists appearances, not scheduled games.
 window.makeComparison = function makeComparison(teams) {
+  const portraits = {"elite-0":"zaid","elite-12":"nabeel","elite-23":"harris","elite-24":"usman","elite-32":"daniyal","elite-6":"moazzam","unc-0":"haseeb","unc-2":"rafay","unc-12":"bhavdeep","unc-23":"nadir","unc-24":"usman","unc-40":"wasib"};
   const counts = 'PTS REB AST STL BLK TO PF ORB DRB +/- H1 H2 PITP FGM FGA 2PM 2PA 3PM 3PA FTM FTA DFGM DFGA MISS'.split(' ');
   const tenth = (x,n=1) => Math.sign(x)*Math.round(Math.abs(x)*10/n)/10;
   const percent = (m,a) => a ? tenth(100*m,a) : null;
@@ -30,6 +31,7 @@ window.makeComparison = function makeComparison(teams) {
         film:match.link+name.toLowerCase()+'.mp4'};
     });
     if (!games.length || games.length!==person.GP) throw Error('Missing appearances for '+name);
-    return {team,id,jersey,name,games,...seasonLines(games)};
+    const photo=portraits[id]===name.toLowerCase()?'photos/'+portraits[id]+'.webp':null;
+    return {team,id,jersey,name,games,photo,...seasonLines(games)};
   }));
 };

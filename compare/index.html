@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../elite.svg">
 <link rel="preload" href="../fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=wins">
+<link rel="stylesheet" href="style.css?v=leaders">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,7 +27,7 @@
 </svg>
 <header><div class="shell bar">
  <a class="brand" href="../"><i aria-hidden="true"></i>Brodie</a>
- <nav aria-label="Team seasons"><a href="../season/">Elite</a><a href="../unc-season/">Unc Squad</a></nav>
+ <nav aria-label="Team seasons"><a href="../season/">Elite</a><a href="../unc-season/">Unc Squad</a><a class="rankNav" href="../leaders/">Leaders</a></nav>
  <button id="shareBtn" disabled><svg><use href="#share"/></svg>Share<span> matchup</span></button>
 </div></header>
 <main class="shell">
@@ -70,7 +70,7 @@
 <script>const clubs={elite:{name:'Elite',folder:'season',season:window.season,games:[]}};window.season=null;</script>
 <script src="../unc-season/stats.js?v=review"></script>
 <script>clubs.unc={name:'Unc Squad',folder:'unc-season',season:window.season,games:[]};</script>
-<script src="stats.js"></script>
+<script src="stats.js?v=leaders"></script>
 <script src="jersey.js"></script>
-<script src="app.js?v=wins"></script>
+<script src="app.js?v=leaders"></script>
 </body></html>
