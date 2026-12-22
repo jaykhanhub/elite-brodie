@@ -282,7 +282,7 @@ const headings=[
   ['FG','FG%','2P','2P%','3P','3P%','FT','FT%','eFG%','TS%'],
   ['DFG%','DFG','MISS','D2','D3','DRB','STL','BLK','PF','MIN'],
   ['H1','H2','PITP','ORB','DRB','TO','MIN','+/-'],
-  ['PTS','REB','AST','BLK','STL','FG','3P','FT']
+  ['PTS','REB','AST','STL','BLK','FG','2P','3P','FT','FG%','3P%','FT%']
 ];
 const labels={'DFG%':'Opponent field goal percentage','DFG':'Opponent makes and attempts','MISS':'Opponent misses','D2':'Opponent two-point makes and attempts','D3':'Opponent three-point makes and attempts','PITP':'Points in the paint','H1':'First half points','H2':'Second half points','MIN':'Estimated minutes','+/-':'Estimated plus/minus','TS%':'True shooting','eFG%':'Effective field goal percentage','PF':'Personal fouls','ORB':'Offensive rebounds','DRB':'Defensive rebounds'};
 function drawTable(){
@@ -304,13 +304,22 @@ function drawTable(){
   });
   $$('#table a').forEach(a=>a.onclick=e=>{e.preventDefault();choose(order.find(n=>a.hash==='#'+personId(n)),true)});
 }
+const teamStats=$('#box .teamStats'),filmStats=teamStats.innerHTML;
+const boxDownload=$('#box a[download]');
+const leagueStats=['FG','3P','FT'].map(k=>{
+  const line=window.ELITE.league;
+  return `<div><span>Unc ${k}</span><b>${stat(line,k)}</b><strong>${stat(line,k+'%')}</strong></div>`;
+}).join('');
 $('#teamOpen').onclick=()=>$('#watchOpen').click();
 $$('.tabs button').forEach((b,i)=>b.onclick=()=>{
   $('#openBreakdown').hidden=i!==2;
+  teamStats.innerHTML=i===4?leagueStats:filmStats;
+  boxDownload.href=i===4?'brodie.csv':'stats.csv';
+  boxDownload.download=i===4?'Unc Squad Brodie.csv':'Unc Squad stats.csv';
   boxTab=i;sortKey=headings[i][0];direction=i===2?1:-1;
   $('.scoreTabs span').textContent=i===4?'Brodie player totals · As published':i===2?'Opponent shooting · Team includes all shots':'Film stats · Tap a name for the report';
   $$('.tabs button').forEach((v,j)=>v.setAttribute('aria-pressed',i===j));
-  $('.fine span').textContent=i===4?'League stats use the published totals. Jersey numbers follow the film.':window.ELITE.fine;
+  $('.fine span').textContent=i===4?'Brodie lists Wasib at 0/10 from three. We saw one attempt on film.':window.ELITE.fine;
   drawTable();$('.tableWrap').scrollLeft=0;
   if(location.hash.includes('/box')){try{history.replaceState(null,'',path(active,'box')+'/'+b.textContent.toLowerCase())}catch{}}
 });

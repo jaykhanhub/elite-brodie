@@ -5,7 +5,7 @@ window.matches = [
       {
         "nba": "Damian Lillard",
         "trait": "Shooting off the bounce",
-        "text": "Seven makes from deep in two games. The first pull-up beats the retreat. Against Morts, he waits for the screen to catch the guard before he rises.",
+        "text": "Seven makes from deep in two games. The first pull-up beats the retreat. Against Morts, he rises as the screener arrives and gets the ball away before the closeout.",
         "img": "../unc-squad/nba/damian-lillard.png",
         "profile": "https://www.nba.com/player/203081/damian-lillard",
         "plays": [
@@ -24,7 +24,7 @@ window.matches = [
       {
         "nba": "James Harden",
         "trait": "Drawing the help",
-        "text": "Both passes go to Usman. Watch when Haseeb lets go, just as the second defender turns his shoulders to stop the drive.",
+        "text": "Haseeb draws the last defender on the break against the Hooperz. Against Morts he turns the corner on the right. Both passes find Usman at the rim.",
         "img": "../unc-squad/nba/james-harden.png",
         "profile": "https://www.nba.com/player/201935/james-harden",
         "plays": [
@@ -48,7 +48,7 @@ window.matches = [
       {
         "nba": "Josh Hart",
         "trait": "Rebound and run",
-        "text": "Rafay has 17 boards in two games. Watch the first look after the catch. He finds a guard against the Hooperz and goes straight over the top against Morts.",
+        "text": "Watch Rafay’s first look after each rebound. He finds a guard against the Hooperz and gets the ball ahead to Haseeb against Morts.",
         "img": "../unc-squad/nba/josh-hart.png",
         "profile": "https://www.nba.com/player/1628404/josh-hart",
         "plays": [
@@ -59,15 +59,15 @@ window.matches = [
           },
           {
             "game": 1,
-            "src": "../morts/film/p11546.mp4",
-            "time": 1154.6
+            "src": "../morts/film/p24340.mp4",
+            "time": 2433.98
           }
         ]
       },
       {
         "nba": "Bruce Brown",
         "trait": "Finishing in traffic",
-        "text": "Both of his makes this season came inside the arc. On both catches, he takes the contact on his shoulder and keeps the ball high.",
+        "text": "Rafay gathers in the lane against the Hooperz and calls for the ball on the left block against Morts. Both times he finishes over an outstretched arm.",
         "img": "../unc-squad/nba/bruce-brown.png",
         "profile": "https://www.nba.com/player/1628971/bruce-brown",
         "plays": [
@@ -91,7 +91,7 @@ window.matches = [
       {
         "nba": "Derrick White",
         "trait": "Meeting drives at the rim",
-        "text": "We tagged 14 attempts against Bhavdeep without a make. These two show how early he starts moving when a guard gets downhill.",
+        "text": "Opponents missed all 15 attempts we matched to Bhavdeep on film. These two show how early he starts moving when a guard gets downhill.",
         "img": "../unc-squad/nba/derrick-white.png",
         "profile": "https://www.nba.com/player/1628401/derrick-white",
         "plays": [
@@ -110,7 +110,7 @@ window.matches = [
       {
         "nba": "Josh Hart",
         "trait": "Keeping a miss alive",
-        "text": "He has two offensive boards in each game. On both saves he reaches the baseline at speed and finds a teammate before landing.",
+        "text": "Three offensive rebounds in two games. He pulls the miss out of a crowd and passes to the corner against the Hooperz. Against Morts he saves it to Wasib.",
         "img": "../unc-squad/nba/josh-hart.png",
         "profile": "https://www.nba.com/player/1628404/josh-hart",
         "plays": [
@@ -134,7 +134,7 @@ window.matches = [
       {
         "nba": "Kyle Anderson",
         "trait": "Changing the timing",
-        "text": "Six baskets on 12 tries. Nadir lets the defender jump first in the opener and releases early over the help against Morts.",
+        "text": "Five baskets on 10 tries. Nadir lets the defender jump first in the opener and releases early over the help against Morts.",
         "img": "../unc-squad/nba/kyle-anderson.png",
         "profile": "https://www.nba.com/player/203937/kyle-anderson",
         "plays": [
@@ -153,7 +153,7 @@ window.matches = [
       {
         "nba": "Josh Hart",
         "trait": "Protecting the rebound",
-        "text": "Nadir finds the guard before he grabs the ball. Watch him turn his shoulder toward pressure and keep the dribble on the far side.",
+        "text": "Nadir holds off a challenger under the rim against the Hooperz. Against Morts, he gathers a tip in the paint and hands it to Haseeb.",
         "img": "../unc-squad/nba/josh-hart.png",
         "profile": "https://www.nba.com/player/1628404/josh-hart",
         "plays": [
@@ -164,8 +164,8 @@ window.matches = [
           },
           {
             "game": 1,
-            "src": "../morts/film/p28004.mp4",
-            "time": 2800.44
+            "src": "../morts/film/p3326.mp4",
+            "time": 332.6
           }
         ]
       }
@@ -196,7 +196,7 @@ window.matches = [
       {
         "nba": "Draymond Green",
         "trait": "Finding the free man",
-        "text": "Seven assists over two games. In the opener he skips the ball out of a crowd. Against Morts he sees the runner before the defense can turn.",
+        "text": "Seven assists in two games. Usman passes out of a crowd in the opener. Against Morts he spots Wasib sealing a smaller defender on the block.",
         "img": "../unc-squad/nba/draymond-green.png",
         "profile": "https://www.nba.com/player/203110/draymond-green",
         "plays": [
@@ -207,8 +207,8 @@ window.matches = [
           },
           {
             "game": 1,
-            "src": "../morts/film/p30026.mp4",
-            "time": 3002.58
+            "src": "../morts/film/p21895.mp4",
+            "time": 2189.5
           }
         ]
       }
@@ -220,7 +220,7 @@ window.matches = [
       {
         "nba": "Domantas Sabonis",
         "trait": "Getting deep position",
-        "text": "Wasib has made 10 of 14 inside the arc. He rolls hard in the first game and seals on the block in the second. Both catches put him a step from the rim.",
+        "text": "Wasib has made 11 of 16 inside the arc. He rolls hard in the first game and seals on the block in the second. Both catches put him a step from the rim.",
         "img": "../unc-squad/nba/domantas-sabonis.png",
         "profile": "https://www.nba.com/player/1627734/domantas-sabonis",
         "plays": [

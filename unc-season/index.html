@@ -17,14 +17,14 @@
 <link rel="stylesheet" href="../team.css?v=season">
 <link rel="stylesheet" href="season.css?v=nba">
 <script defer src="../teams.js"></script>
-<script defer src="stats.js"></script>
-<script defer src="matches.js"></script>
-<script defer src="season.js?v=nba"></script>
+<script defer src="stats.js?v=review"></script>
+<script defer src="matches.js?v=review"></script>
+<script defer src="season.js?v=review"></script>
 </head>
 <body>
 <header id="top"><div class="wrap bar">
 <details class="teams"><summary class="brand" aria-label="Switch team, Unc Squad selected"><i></i>Unc Squad</summary><div class="teamMenu"><div class="clubList"><a href="../ballerz/"><i aria-hidden="true">E</i><span><b>Elite</b>20 Dec 2026 · D5</span></a><a href="#top" aria-current="page"><i aria-hidden="true">U</i><span><b>Unc Squad</b>Winter 2027 · D5</span></a></div><a class="kitPage" href="../skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the Codex skill</a></div></details><div class="league">Burlington <b>/</b> D5</div>
-<nav><a class="seasonHome" href="#avgTitle">Team</a><a class="seasonHome" href="#averages">Players</a><a class="seasonSave" href="averages.csv" download="Unc Squad season.csv">Save CSV ↓</a></nav>
+<nav><a class="seasonHome" href="#avgTitle">Team</a><a class="seasonHome" href="#averages">Players</a><a class="seasonSave" href="averages.csv?v=review" download="Unc Squad season.csv">Save CSV ↓</a></nav>
 <a class="kitTop" href="../skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the skill</a>
 </div></header>
 <div class="gameDates" role="navigation" aria-label="Unc Squad games"><div class="wrap"><b>Unc Squad games</b><a href="../unc-squad/"><time datetime="2026-12-14">Dec 14</time>vs Hooperz</a><a href="../morts/"><time datetime="2026-12-21">Dec 21</time>vs Morts</a><a aria-current="page" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12h5v10H2zM10 3h5v19h-5zM18 7h5v15h-5z"/></svg>Season</a></div></div>
@@ -44,7 +44,7 @@
  <div class="strip" id="teamStrip"></div>
 </section>
 <section id="averages" aria-labelledby="playersTitle">
- <div class="between"><h2 id="playersTitle">Player averages</h2><a class="link download" href="averages.csv" download="Unc Squad season.csv">Save CSV ↓</a></div>
+ <div class="between"><h2 id="playersTitle">Player averages</h2><a class="link download" href="averages.csv?v=review" download="Unc Squad season.csv">Save CSV ↓</a></div>
  <div class="controls">
   <div role="group" aria-label="Season stats" class="choices"><button aria-pressed="true">Per game</button><button aria-pressed="false">Shooting</button><button aria-pressed="false">Defense</button></div>
   <p id="guide">Pick a player for NBA comps and film.</p>
@@ -52,7 +52,7 @@
  <div class="tableWrap" tabindex="0" role="region" aria-label="Season table. Scroll across for more stats."><table id="table" aria-labelledby="playersTitle"></table></div>
  <p id="calc"></p>
 </section>
-<details class="source"><summary>How we count</summary><p>Results use the gym board. Averages use the film count, including 57 points in the opener. The board recorded 56. Both show a loss. Players average only the games they played. Minutes and plus/minus are estimates. Shooting percentages use total makes and attempts. Guarded attempts go to one identifiable defender, including a helper who takes over. Open and unclear shots count only toward the opponent total.</p><p>Each game report includes its scoring checks, a shot log and the film behind every matchup.</p></details>
+<details class="source"><summary>How we count</summary><p>Unc averaged 55.0 points on the scoreboard and 55.5 on film. We saw eight made free throws in the opener. Brodie credited seven. The record uses the final scores. All averages use film. Players average only the games they played. Minutes and plus/minus are estimates. Shooting percentages use total makes and attempts. Guarded attempts go to one identifiable defender, including a helper who takes over. Open and unclear shots count only toward the opponent total.</p><p>Brodie has posted the <a class="link" href="../unc-squad/#wasib/box/brodie">Hooperz box score</a>. The <a class="link" href="https://stats.brodierec.com/games/adeef7b8-e089-4fe1-af5d-3ef43f40ece5" target="_blank" rel="noopener">Morts box score</a> was still pending on Dec 22.</p></details>
 </div>
 </main>
 <dialog aria-labelledby="playerName" id="player"><div id="card"></div></dialog>

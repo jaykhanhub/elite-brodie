@@ -3,7 +3,7 @@
 const {team,people,games} = window.season;
 const $ = s => document.querySelector(s);
 const tabs = Array.from(document.querySelectorAll('.choices button'));
-const wins = games.filter(g => g.pts > g.against).length;
+const wins = games.filter(g => g.result > g.against).length;
 const slug = p => p.Name.toLowerCase();
 const stat = (p,k) => {
   const value = p[k];
@@ -17,7 +17,7 @@ function tiles(p,metrics){
 $('#record').textContent=wins+'–'+(games.length-wins);
 $('#scope').textContent=games.length+' games · Film stats';
 $('#results').innerHTML=games.slice().reverse().map(g=>
-  '<a href="'+g.link+'"><time>'+g.day+'</time><b>'+g.opp+'</b><strong class="'+(g.result>g.against?'win':'loss')+'">' +(g.pts>g.against?'W':'L')+'</strong><span>'+g.result+'–'+g.against+'</span><i aria-hidden="true">›</i></a>').join('');
+  '<a href="'+g.link+'"><time>'+g.day+'</time><b>'+g.opp+'</b><strong class="'+(g.result>g.against?'win':'loss')+'">' +(g.result>g.against?'W':'L')+'</strong><span>'+g.result+'–'+g.against+'</span><i aria-hidden="true">›</i></a>').join('');
 $('#teamStrip').innerHTML=tiles(team,[['PTS','Points'],['REB','Rebounds'],['AST','Assists'],['OPP','Opp. points'],['+/-','Margin'],['DFG%','Guarded FG']]);
 const views = [
   {
