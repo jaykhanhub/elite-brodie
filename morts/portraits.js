@@ -19,10 +19,10 @@ window.PORTRAITS={
     "src": "nba/derrick-white.png",
     "url": "https://cdn.nba.com/headshots/nba/latest/260x190/1628401.png"
   },
-  "Domantas Sabonis": {
-    "profile": "https://www.nba.com/player/1627734/domantas-sabonis",
-    "src": "nba/domantas-sabonis.png",
-    "url": "https://cdn.nba.com/headshots/nba/latest/260x190/1627734.png"
+  "Draymond Green": {
+    "profile": "https://www.nba.com/player/203110/draymond-green",
+    "src": "nba/draymond-green.png",
+    "url": "https://cdn.nba.com/headshots/nba/latest/260x190/203110.png"
   },
   "Josh Hart": {
     "profile": "https://www.nba.com/player/1628404/josh-hart",
