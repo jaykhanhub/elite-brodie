@@ -3,6 +3,7 @@
 const $ = selector=>document.querySelector(selector);
 const all = selector=>Array.from(document.querySelectorAll(selector));
 const icon = id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const modeLabels = {avg:'Per game',total:'Totals',game:'By game'};
 const sections={
   box:[
@@ -65,9 +66,9 @@ function selectedStats(i){
   const data={...line};
   // Marks remain on the same scale, even for season totals.
   ['Position','Contest','Stops','Result','DScore'].forEach((k,j)=>{
-    data[k]=Math.round(games.reduce((sum,g)=>sum+Math.round(g.mark[j]*10),0)/games.length)/10;
+    data[k]=games.some(g=>!Number.isFinite(g.mark?.[j]))?null:Math.round(games.reduce((sum,g)=>sum+Math.round(g.mark[j]*10),0)/games.length)/10;
   });
-  for(const k of ['FG','2P','3P','FT','DFG']) data[k]=total[k+'M']+'/'+total[k+'A'];
+  for(const k of ['FG','2P','3P','FT','DFG']) data[k]=[total[k+'M'],total[k+'A']].every(Number.isFinite)?total[k+'M']+'/'+total[k+'A']:null;
   return data;
 }
 function format(k,v){
@@ -78,6 +79,7 @@ function format(k,v){
   return (k==='+/-'&&v>0?'+':'')+(mode==='avg' && k!=='GP'?v.toFixed(1):v);
 }
 function measure(k,value){
+  if(value==null)return null;
   if(k==='MIN') return time(value);
   if(k==='D2'||k==='D3'){
     const [made,attempts]=value.split('/').map(Number);
@@ -85,23 +87,46 @@ function measure(k,value){
   }
   return value;
 }
-function row([key,label,rank=1],both){
+function result([key,label,rank=1],both){
   const values=both.map(s=>measure(key,s[key]));
   const valid=values.every(Number.isFinite);
-  const edge=valid?Math.sign(values[0]-values[1])*rank:0;
+  const edge=valid && rank ? Math.sign(values[0]-values[1])*rank : null;
+  const winner=edge===null?'none':edge===0?'tie':edge>0?'left':'right';
+  return {key,label,values,valid,winner,lower:rank<0};
+}
+function scoreboard(rows){
+  const wins=visual.map(side=>rows.filter(r=>r.winner===side).length);
+  const ties=rows.filter(r=>r.winner==='tie').length;
+  const played=wins[0]+wins[1]+ties>0;
+  const leader=wins[0]>wins[1]?0:wins[1]>wins[0]?1:-1;
+  const board=$('#mini');
+  board.dataset.winner=visual[leader]||(played?'tie':'none');
+  const label=leader>=0?'Stats won':played?'Tied':'No matchup';
+  const tieText=ties?ties+(ties===1?' tie':' ties'):'';
+  const middle='<div class="summary"><strong>'+label+'</strong>'+(tieText?'<span>'+tieText+'</span>':'')+'</div>';
+  const sides=pair.map((p,i)=>{
+    const tag=nameTag(p);
+    return '<button data-side="'+i+'" class="'+visual[i]+(leader===i?' leading':'')+'" aria-haspopup="dialog" aria-label="Change '+escapeHtml(p.name+' '+tag)+', '+wins[i]+' stats won">'+
+      '<span class="who"><b>'+escapeHtml(p.name)+'</b><small>'+escapeHtml(tag)+'</small></span>'+
+      '<span class="tally">'+(leader===i?icon('cup'):'')+'<b class="wins">'+(played?wins[i]:'–')+'</b></span></button>';
+  });
+  board.innerHTML=sides[0]+middle+sides[1];
+  return !played?'No comparable stats.':(leader===-1?'Tied':pair[leader].name+' of '+teamName(pair[leader])+' leads')+' '+Math.max(...wins)+' to '+Math.min(...wins)+'. '+tieText;
+}
+function row({key,label,values,valid,winner,lower},both){
   const scale=Math.max(...values.map(v=>Math.abs(v)),.001);
   const basis=key.endsWith('%')?key.slice(0,-1):'';
   const portions=both.map((s,i)=>{
     const ratio=s[basis];
-    const best=edge===(i===0?1:-1);
+    const best=winner===visual[i];
     const w=values[i]==null||!valid?0:100*Math.abs(values[i])/scale;
-    const amount='<b>'+format(key,s[key])+'</b>';
+    const amount='<b>'+escapeHtml(format(key,s[key]))+'</b>'+(best?'<span class="check">'+icon('tick')+'</span>':'');
     const sub=ratio?'<small>'+ratio+'</small>':'';
     const bar='<span class="rail" aria-hidden="true"><i style="width:'+w+'%"></i></span>';
     return '<td class="'+visual[i]+(best?' better':'')+'"><div class="cell">'+
-      '<span class="reading">'+(best?'<i class="sr">Leads, </i>':'')+amount+sub+'</span>'+bar+'</div></td>';
+      '<span class="reading">'+(best?'<i class="sr">Wins, </i>':'')+'<span class="value">'+amount+'</span>'+sub+'</span>'+bar+'</div></td>';
   });
-  return '<tr data-key="'+key+'" class="'+(key==='+/-'&&values.some(n=>n<0)?'signed':'')+'">'+portions[0]+'<th scope="row">'+label+'</th>'+portions[1]+'</tr>';
+  return '<tr data-key="'+key+'" data-winner="'+winner+'" class="'+(key==='+/-'&&values.some(n=>n<0)?'signed':'')+'">'+portions[0]+'<th scope="row">'+label+(winner==='tie'?'<small class="tie">Tie</small>':lower&&valid?'<small class="tie lower">Lower wins</small>':'')+'</th>'+portions[1]+'</tr>';
 }
 function gradeCards(i){
   const p=pair[i];
@@ -119,12 +144,14 @@ function gradeCards(i){
 }
 function renderTable(){
   const both=[selectedStats(0),selectedStats(1)];
+  const rows=sections[view].map(def=>result(def,both));
+  const tally=scoreboard(rows);
   const title=modeLabels[mode]+' · '+$('.filters [aria-pressed=true]').textContent;
   const gradeNote=view==='grades'?'<div class="grades">'+gradeCards(0)+gradeCards(1)+'</div><p class="note">'+
     (mode==='game'?'Defensive marks for the selected games.':'Defensive marks averaged across appearances.')+' Tap a grade card for the full report.</p>':'';
   const head='<thead class="sr"><tr><th scope="col">'+pair[0].name+' '+nameTag(pair[0])+'</th><th scope="col">Statistic</th><th scope="col">'+pair[1].name+' '+nameTag(pair[1])+'</th></tr></thead>';
-  $('#numbers').innerHTML=gradeNote+'<table aria-label="'+title+'">'+head+'<tbody>'+sections[view].map(r=>row(r,both)).join('')+'</tbody></table>';
-  $('#status').textContent=pair.map(p=>p.name+', '+teamName(p)).join(' versus ')+'. '+title;
+  $('#numbers').innerHTML='<table aria-label="'+title+'">'+head+'<tbody>'+rows.map(r=>row(r,both)).join('')+'</tbody></table>'+gradeNote;
+  $('#status').textContent=pair.map(p=>p.name+', '+teamName(p)).join(' versus ')+'. '+title+'. '+tally;
 }
 function renderSide(i){
   const p=pair[i], name=p.name, side=visual[i];
@@ -152,7 +179,6 @@ function render(update=true){
   document.title=pair.map(p=>p.name+' ('+teamName(p)+')').join(' vs ')+' | Head to head';
   for(const i of [0,1]) renderSide(i);
   renderDates();
-  $('#mini').innerHTML=pair.map((p,i)=>'<button class="'+visual[i]+'" data-side="'+i+'"><span>'+p.name+'</span> '+nameTag(p)+icon('down')+'</button>').join('');
   $('#reports').innerHTML=pair.map((p,i)=>'<div class="'+visual[i]+'"><a href="'+profile(p)+'">'+p.name+'<small>'+nameTag(p)+'</small></a>'+
     '<a href="'+profile(p)+'/nba">NBA comps</a></div>').join('');
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
@@ -243,7 +269,7 @@ function download(){
     if(seen.has(k)) continue;
     seen.add(k);
     csv.push([label,...data.map(line=>line[k]??'')]);
-    if(k.endsWith('%')&&data[0][k.slice(0,-1)])csv.push([k.slice(0,-1)+' makes / attempts',...data.map(s=>s[k.slice(0,-1)])]);
+    if(k.endsWith('%')&&data.some(s=>s[k.slice(0,-1)]!=null))csv.push([k.slice(0,-1)+' makes / attempts',...data.map(s=>s[k.slice(0,-1)]??'')]);
   }
   const games=pair.map((_,i)=>selectedGames(i).slice().reverse());
   for(let j=0;j<Math.max(...games.map(list=>list.length));j++){
@@ -287,7 +313,7 @@ function init(){
     if(data.mode){mode=data.mode;render()}
     if(data.view){
       const pinned=$('#pinned');
-      const scrolled=pinned.classList.contains('stuck');
+      const scrolled=pinned.getBoundingClientRect().top<=1;
       view=data.view;
       render();
       if(scrolled)window.scrollBy(0,$('#numbers').getBoundingClientRect().top-pinned.offsetHeight);
