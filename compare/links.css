@@ -1,0 +1,26 @@
+.gameDates a:nth-last-child(2){margin-left:auto;color:var(--green)}
+.gameDates .compareNav:last-child{margin-left:0;color:#d1bfff}
+.comparePlayer{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:7px;font-weight:800;color:#d1bfff;white-space:nowrap}
+.comparePlayer svg{width:17px;height:17px;flex:none}
+#players .comparePlayer{font-size:.9rem;margin-left:auto;margin-right:12px}
+.cardTabs .comparePlayer,.cardTabs button{flex:1 1 auto;white-space:nowrap}
+.cardTabs .comparePlayer{border-bottom:3px solid transparent}
+@media(max-width:600px){
+  .gameDates .wrap{display:grid;grid-template-columns:1.48fr 1.24fr .9fr 1.02fr;align-items:stretch}
+  .gameDates a:nth-last-child(2),.gameDates .compareNav:last-child{margin-left:0;flex-direction:column;gap:3px;padding-inline:0}
+  .gameDates svg{width:15px;height:14px}
+}
+@media(max-width:520px){
+  .cardTabs .comparePlayer{font-size:.93rem}
+  .cardTabs .comparePlayer svg{display:none}
+  #players .sharePerson span{display:none}
+  #players .sharePerson{width:44px;justify-content:center;flex:none}
+  #players .comparePlayer{margin-right:0}
+  #players>.between{gap:5px}
+}
+@media(max-width:380px){
+  .gameDates .wrap a{font-size:clamp(.78rem,3.9vw,.87rem)}
+  #players .comparePlayer svg,.cardTabs #nbaButton span{display:none}
+  #players>.between h2{font-size:clamp(1.56rem,7.8vw,1.8rem)}
+  .cardTabs .comparePlayer{font-size:.87rem}
+}
