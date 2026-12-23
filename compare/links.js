@@ -1,4 +1,5 @@
 (() => {
+  if(document.getElementById('leagueHome'))return;
   const nav = document.querySelector('.compareNav');
   const card = document.getElementById('card');
   const container = card || document.getElementById('profile');

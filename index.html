@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(!location.hash||location.hash==='#home'||location.hash.startsWith('#club='))document.documentElement.classList.add('launchHome')</script>
+<script defer src="leaders/home.js" data-label="Brodie" data-poster="release.jpg" data-elite="Oakville D5" data-unc="Burlington D5" data-kit="true" data-opener="Elite 66–43 CLK Steppers | Oakville D5"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Elite 66–42 CLK Steppers | Oakville D5</title>
-<meta name="description" content="Watch all seven Elite players, every shot and the 9–0 run that flipped the game. Oakville D5, December 13.">
+<title>Brodie | Elite &amp; Unc Squad</title>
+<meta name="description" content="Follow Elite and Unc Squad. Watch game highlights, compare player stats and track the weekly MVP race.">
 <meta name="theme-color" content="#0a0f18">
-<meta property="og:title" content="Elite 66–42 CLK Steppers">
-<meta property="og:description" content="Seven player reels. Every shot on film. Oakville D5 · Dec 13, 2026.">
+<meta property="og:title" content="Brodie | Elite &amp; Unc Squad">
+<meta property="og:description" content="Game film, season stats and the weekly MVP ladder.">
 <meta property="og:image" content="https://jaykhanhub.github.io/elite-brodie/akhyar.jpg">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="elite.svg" type="image/svg+xml">
@@ -15,20 +17,22 @@
 <link rel="preload" href="fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="court.css">
-<script defer src="portraits.js"></script><script defer src="data.js?v=advanced"></script><script defer src="court.js"></script><script defer src="elite.js?v=advanced"></script>
-<link rel="stylesheet" href="team.css?v=season">
-<script defer src="teams.js"></script>
-<link rel="stylesheet" href="compare/links.css?v=leaders">
-<script defer src="compare/links.js"></script>
+<script defer src="portraits.js"></script><script defer src="data.js?v=advanced"></script><script defer src="court.js"></script><script defer src="official.js"></script><script defer src="elite.js?v=home"></script>
+<link rel="stylesheet" href="team.css?v=home">
+<script defer src="teams.js?v=home"></script>
+<link rel="stylesheet" href="compare/links.css?v=home">
+<script defer src="compare/links.js?v=home"></script>
 <link rel="stylesheet" href="leaders/preview.css">
 <link rel="stylesheet" href="advanced/profile.css?v=mvp">
 <link rel="stylesheet" href="advanced/breakdown.css">
-<script defer src="advanced/model.js?v=mvp"></script>
+<script defer src="advanced/model.js?v=home"></script>
 <script defer src="advanced/breakdown.js"></script>
 <script defer src="leaders/source.js?v=advanced"></script>
-<script defer src="advanced/profile.js?v=mvp"></script>
+<script defer src="advanced/profile.js?v=home"></script>
 <script defer src="leaders/rank.js?v=advanced"></script>
 <script defer src="leaders/preview.js"></script>
+<script defer src="compare/jersey.js"></script>
+<link rel="stylesheet" href="leaders/home.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -38,7 +42,7 @@
 <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2"/></symbol>
 </defs></svg>
 <header id="top"><div class="wrap bar">
-<details class="teams"><summary class="brand" aria-label="Switch team, Elite selected"><i></i>Elite</summary><div class="teamMenu"><div class="clubList"><a href="#top" aria-current="page"><i aria-hidden="true">E</i><span><b>Elite</b>13 Dec 2026 · D5</span></a><a href="morts/"><i aria-hidden="true">U</i><span><b>Unc Squad</b>21 Dec 2026 · D5</span></a></div><a class="kitPage" href="skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the Codex skill</a></div></details><div class="league">Oakville <b>/</b> D5</div>
+<a class="backLeague" href="index.html#club=elite" aria-label="League home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><details class="teams"><summary class="brand" aria-label="Switch team, Elite selected"><i></i>Elite</summary><div class="teamMenu"><div class="clubList"><a href="#top" aria-current="page"><i aria-hidden="true">E</i><span><b>Elite</b>13 Dec 2026 · D5</span></a><a href="morts/"><i aria-hidden="true">U</i><span><b>Unc Squad</b>21 Dec 2026 · D5</span></a></div><a class="kitPage" href="skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the Codex skill</a></div></details><div class="league">Oakville <b>/</b> D5</div>
 <nav><a href="#players">Players</a><a href="#court" class="charts">Shots</a><a href="#box">Box score</a>
 <button id="shareGame" class="icon" aria-label="Share game"><svg><use href="#share"/></svg></button></nav>
 <a class="kitTop" href="skill/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>Get the skill</a>
@@ -62,12 +66,13 @@
 <div class="wrap heroInside">
 <button id="heroFilm" aria-label="Watch Elite game highlights" tabindex="-1"><img src="release.jpg" fetchpriority="high" alt="Akhyar shooting a pull-up three over a defender in blue"><video id="lead" muted playsinline preload="none" aria-hidden="true"></video></button>
 <div class="heroScore">
-<h1 class="sr">Elite 66, CLK Steppers 42</h1>
+<h1 class="sr">Elite 66, CLK Steppers 43</h1>
 <div class="scoreboard">
 <div class="final"><strong>Final</strong><time datetime="2026-12-13">13 Dec 2026</time></div>
-<div class="score"><span>66</span>Elite</div><div class="score away"><span>42</span>CLK Steppers</div>
+<div class="score"><span>66</span>Elite</div><div class="score away"><span>43</span>CLK Steppers</div>
 </div>
 <button class="cta" id="watch"><svg><use href="#play"/></svg>Watch the reel <span>0:49</span></button>
+<button class="noteScore explain">Brodie final · Film count 66–42 ⓘ</button>
 </div></div></section>
 <section id="leagueStrip" aria-label="Season leaders per game">
  <div class="wrap">
@@ -85,7 +90,7 @@
 <section class="block" id="box">
 <div class="between"><h2>Box score</h2><a class="link" download="Elite stats.csv" href="stats.csv">Download CSV</a></div>
 <div class="teamStats"><div><span>Elite FG</span><b>28/81</b><strong>34.6%</strong></div><div><span>CLK FG</span><b>16/66</b><strong>24.2%</strong></div><div><span>Guarded FG</span><b>16/55</b><strong>29.1%</strong></div></div>
-<div class="scoreTabs"><div class="tabs" role="group" aria-label="Box score view"><button aria-pressed="true">Game</button><button>Shooting</button><button>Defense</button><button>Splits</button></div><span>Film stats · Tap a name for the report</span></div>
+<div class="scoreTabs"><div class="tabs" role="group" aria-label="Box score view"><button aria-pressed="true">Game</button><button>Shooting</button><button>Defense</button><button>Splits</button><button>Brodie</button></div><span>Film stats · Tap a name for the report</span></div>
 <div class="tableWrap" tabindex="0" role="region" aria-label="Scroll for all stats"><table id="table" aria-label="Game stats for Elite"></table></div>
 <div class="fine between"><span>6 team rebounds included. Minutes and +/− estimated.</span><button class="explain link">Scoring notes</button></div>
 </section>
@@ -95,7 +100,7 @@
 <button class="cta" id="swingPlay"><svg><use href="#play"/></svg>Watch the 9–0 run</button></div>
 <div class="runFilm"><img width="1280" height="720" loading="lazy" alt="Daniyal shoots from the left wing" src="left.jpg"></div>
 </section>
-<div class="teamRead"><div><h3>Own the miss</h3><p>Elite shot 34.6% and still won by 24. Usman and Zaid alone recovered 12 misses on offense. The first three came after an offensive board. So did the putback that gave Nabeel his third basket.</p></div>
+<div class="teamRead"><div><h3>Own the miss</h3><p>Elite won by 23 despite shooting 34.6% on film. Usman and Zaid alone recovered 12 misses on offense. The first three came after an offensive board. So did the putback that gave Nabeel his third basket.</p></div>
 <div><h3>Run before the catch</h3><p>Akhyar and Daniyal combined for all seven threes. The best looks came when one ran wide and the other drew help. Elite ended the first half up 32–18 and scored the first four after the break.</p></div>
 <div><h3>Next practice</h3><p>Start with free throws. Five misses on eight attempts left points behind. On defense, work on closing the far corner when the ball hits the paint. CLK found that pass twice early.</p></div></div>
 </div>
@@ -112,7 +117,7 @@
 <button id="onDeck" hidden><span class="small">Up next</span><b></b><svg><use href="#skip"/></svg></button>
 </div></dialog>
 <dialog id="methods" aria-labelledby="notesTitle"><div class="between"><h2 id="notesTitle">Scoring notes</h2><button class="icon quit" aria-label="Close notes"><svg><use href="#close"/></svg></button></div>
-<p>We reviewed the <a href="https://www.ballertv.com/streams/clk-steppers-vs-elite-20261213231002-ymau9sp8" target="_blank" rel="noopener">BallerTV replay</a> from 3:00 to the end. The gym scoreboard and BallerTV show 66–42. The <a target="_blank" rel="noopener" href="https://stats.brodierec.com/teams/elite-1?tab=games">Brodie schedule</a> lists 66–43. We used the gym score and checked jerseys against the <a target="_blank" rel="noopener" href="https://stats.brodierec.com/teams/elite-1?tab=roster">roster</a>.</p>
+<p>We reviewed the <a href="https://www.ballertv.com/streams/clk-steppers-vs-elite-20261213231002-ymau9sp8" target="_blank" rel="noopener">BallerTV replay</a> from 3:00 to the end. The gym scoreboard and BallerTV show 66–42. The <a target="_blank" rel="noopener" href="https://stats.brodierec.com/games/7a786225-a3d4-444d-a5b1-6a74c6e83745">Brodie game sheet</a> lists 66–43. The final above follows Brodie. Player reports, clips and rankings use film counts. We checked jerseys against the <a target="_blank" rel="noopener" href="https://stats.brodierec.com/teams/elite-1?tab=roster">roster</a>.</p>
 <p>These are unofficial film counts. We counted a contested tip by Usman at 3:24 and a likely three by Sarim at 9:25. Both missed. The heatmap shows shot volume. Locations are approximate. Times refer to the full replay.</p>
 <p>We credited assists only when a pass created the basket. Six rebounds went to the team. Fouls use referee calls and film, with two assignments less clear. We estimated minutes and plus/minus from substitutions and the gym clock.</p>
 <p>Guarded FG is what CLK shot against a primary defender. We used the player who took the shot challenge, including an identifiable late recovery. On help plays we noted who got beaten first. We kept 11 open threes separate. Free throws never count as field goals.</p>

@@ -150,7 +150,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'&&index<queue.length-1)showClip(index+1);
   if(e.key==='ArrowLeft'&&index>0)showClip(index-1);
 });
-$('#watch').onclick=$('#heroFilm').onclick=()=>start({title:'Elite vs 9-5 Ballerz',src:'reel'});
+$('#watch').onclick=$('#heroFilm').onclick=()=>start({title:'Elite vs 9-5 Ballerz · Film count 81–32',src:'reel'});
 $('#swingPlay').onclick=()=>{
   const list=window.ELITE.run.map(beat);
   start(list[0],list,true);
@@ -284,7 +284,8 @@ const headings=[
   ['PTS','REB','AST','STL','BLK','TO','PF','ORB','DRB','MIN','+/-'],
   ['FG','FG%','2P','2P%','3P','3P%','FT','FT%','eFG%','TS%'],
   ['DFG%','DFG','MISS','D2','D3','DRB','STL','BLK','PF','MIN'],
-  ['H1','H2','PITP','ORB','DRB','TO','MIN','+/-']
+  ['H1','H2','PITP','ORB','DRB','TO','MIN','+/-'],
+  ['PTS','REB','AST','STL','BLK','FG','2P','3P','FT','FG%','3P%','FT%']
 ];
 const labels={'DFG%':'Opponent field goal percentage','DFG':'Opponent makes and attempts','MISS':'Opponent misses','D2':'Opponent two-point makes and attempts','D3':'Opponent three-point makes and attempts','PITP':'Points in the paint','H1':'First half points','H2':'Second half points','MIN':'Estimated minutes','+/-':'Estimated plus/minus','TS%':'True shooting','eFG%':'Effective field goal percentage','PF':'Personal fouls','ORB':'Offensive rebounds','DRB':'Defensive rebounds'};
 // Keep FG allowed on all possessions separate from primary-defender results.
@@ -298,10 +299,11 @@ function shootingAllowed(attempts){
   return {DFGM:makes,DFGA:attempts.length,'DFG%':attempts.length?100*makes/attempts.length:null,
     MISS:attempts.length-makes,D2:split(2),D3:split(3)};
 }
+const brodie=window.brodieBox?.('ballerz',people,stat);
 const defended=shootingAllowed(window.ELITE.guard.filter(x=>x.n!=null));
 function drawTable(){
   const keys=headings[boxTab];
-  const lineOf=n=>people[n].line;
+  const lineOf=n=>boxTab===4?brodie.lines[n]:people[n].line;
   const value=l=>['D2','D3'].includes(sortKey)?parseInt(l[sortKey]):sortKey==='MIN'?l.MIN.split(':').reduce((a,v)=>a*60+Number(v),0):l[sortKey]??l[sortKey+'M']??null;
   const list=[...order].sort((a,b)=>{
     const x=value(lineOf(a)),y=value(lineOf(b));
@@ -311,7 +313,7 @@ function drawTable(){
   const cells=l=>keys.map(k=>`<td class="${k===sortKey?'focus':''}">${stat(l,k)}</td>`).join('');
   $('#table').innerHTML=`<thead><tr><th>Player</th>${keys.map(k=>`<th ${k===sortKey?'aria-sort="'+(direction===1?'ascending':'descending')+'"':''}><button data-stat="${k}" title="${labels[k]||k}">${k}</button></th>`).join('')}</tr></thead>
     <tbody>${list.map(n=>`<tr class="${n===active?'chosen':''}"><th scope="row"><a href="#${personId(n)}"><span>${n}</span>${people[n].name}</a></th>${cells(lineOf(n))}</tr>`).join('')}</tbody>
-    <tfoot><tr><th scope="row">${boxTab===2?'All shots':'Elite'}</th>${cells(team)}</tr>
+    <tfoot><tr><th scope="row">${boxTab===2?'All shots':'Elite'}</th>${cells(boxTab===4?brodie.team:team)}</tr>
     ${boxTab===2?`<tr class="guardedTotal"><th scope="row">Guarded</th>${cells(defended)}</tr>`:''}</tfoot>`;
   $$('[data-stat]').forEach(b=>b.onclick=()=>{
     direction=b.dataset.stat===sortKey?-direction:-1;
@@ -320,12 +322,14 @@ function drawTable(){
   $$('#table a').forEach(a=>a.onclick=e=>{e.preventDefault();choose(order.find(n=>a.hash==='#'+personId(n)),true)});
 }
 $('#teamOpen').onclick=()=>$('#watchOpen').click();
+if(!brodie)$$('.tabs button')[4]?.setAttribute('hidden','');
 $$('.tabs button').forEach((b,i)=>b.onclick=()=>{
+  if(i===4&&!brodie)return;
+  brodie?.show(i===4);
   $('#openBreakdown').hidden=i!==2;
   boxTab=i;sortKey=headings[i][0];direction=i===2?1:-1;
-  $('.scoreTabs span').textContent=i===2?'Opponent shooting · Team includes all shots':'Film stats · Tap a name for the report';
+  $('.scoreTabs span').textContent=i===4?'Brodie player totals · As published':i===2?'Opponent shooting · Team includes all shots':'Film stats · Tap a name for the report';
   $$('.tabs button').forEach((v,j)=>v.setAttribute('aria-pressed',i===j));
-  $('.fine span').textContent=window.ELITE.fine;
   drawTable();$('.tableWrap').scrollLeft=0;
   if(location.hash.includes('/box')){try{history.replaceState(null,'',path(active,'box')+'/'+b.textContent.toLowerCase())}catch{}}
 });
