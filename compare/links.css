@@ -33,3 +33,20 @@
  .gameDates svg{width:16px;height:15px}
 }
 @media(max-width:455px){.gameDates .versusWord{display:none}}
+.bar .backLeague{display:grid;place-items:center;width:44px;height:44px;flex:none;margin-left:-9px;margin-right:-10px;color:#c4d1e6}
+.bar .backLeague:hover,.bar .backLeague:focus-visible{color:var(--green)}
+.bar .backLeague svg{width:21px;height:21px}
+@media(max-width:720px){.bar:has(.backLeague){gap:6px}.bar .backLeague{margin-left:-11px;margin-right:-3px}.bar:has(.backLeague) .brand{font-size:clamp(1.2rem,5vw,1.75rem)}}
+@media(max-width:390px){.backLeague+.teams .teamMenu{left:-36px}}
+#players .seasonOnly{margin:-9px 0 18px;display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 12px;border-left:3px solid var(--purple);background:#111b2c;font-size:.9rem}
+.seasonOnly span{font-weight:500;color:#bcc8dc}
+.seasonOnly strong{margin-left:auto;color:var(--purple);text-align:right}
+.seasonOnly:hover strong{text-decoration:underline}
+#watch+.noteScore{display:flex;align-items:center;gap:6px;min-height:44px;font:800 .875rem/1.2 Barlow,sans-serif;color:#d4dfef}
+#watch+.noteScore:hover{color:white}
+@media(max-width:740px){#watch+.noteScore{margin-inline:auto}#box .tabs button{min-width:0;padding-inline:4px;font-size:.86rem}}
+@media(max-width:440px){#players .seasonOnly{font-size:.81rem;gap:7px;padding:6px 7px}#players .seasonOnly b{flex-shrink:0}.seasonOnly span{line-height:1.12}.seasonOnly strong{flex-shrink:0}}
+@media(max-width:350px){#box .tabs button{padding-inline:1px;font-size:.78rem}}
+
+.launchHome body:not(:has(#leagueHome))>*{visibility:hidden;animation:showReport 0s 3s forwards}
+@keyframes showReport{to{visibility:visible}}

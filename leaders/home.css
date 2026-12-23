@@ -1,0 +1,218 @@
+/* League home uses the film site's type, spacing and team palette. */
+#leagueHome{--gold:#ffda7d;--team:var(--green);--silver:#d5e7ff;--bronze:#ffb486;--steel:#172236;color:var(--paper);padding-bottom:52px;font-variant-numeric:tabular-nums}
+#leagueHome[data-tone="1"]{--team:#c2aaff}
+#leagueHome a,#leagueHome button{touch-action:manipulation}
+#leagueHome :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.homeBar .wrap,.homeBar nav,.homeBar h1,.homeBar a,.homeTitle,.homeTitle a,.homeTitle h2,.gameMeta,.homeActions,.homeActions>*{display:flex;align-items:center}
+.homeBar .wrap{height:62px;justify-content:space-between;gap:12px}
+.homeBar h1{font:italic 900 2rem/.95 Condensed,Impact,sans-serif;letter-spacing:-.02em;text-transform:uppercase;gap:10px}
+.homeBar h1 i{flex:none;width:21px;height:23px;margin-left:4px;transform:skew(-17deg);background:repeating-linear-gradient(90deg,var(--green) 0 4px,transparent 4px 8px)}
+.homeBar nav{gap:clamp(14px,2.3vw,30px)}
+.homeBar nav a{color:#d1daeb;font:800 .98rem/1 Barlow,sans-serif;min-height:44px;text-transform:none;letter-spacing:0}
+.homeBar nav a:hover,.homeBar nav a:focus-visible{color:white}
+.homeBar nav .homeKit{color:var(--green)}
+#clubTabs{margin:20px 0 0;display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin}
+#clubTabs button{flex:1 0 21%;display:flex;min-width:128px;align-items:center;justify-content:center;gap:12px;min-height:56px;color:#bbc7da;background:#141e2e;border-bottom:3px solid transparent;transition:background .2s}
+#clubTabs strong{font:italic 900 1.6rem/1 Condensed,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+#clubTabs button i{height:17px;width:6px;transform:skew(-15deg);background:var(--clubColor);flex:none}
+#clubTabs button:nth-child(odd){--clubColor:var(--green)}
+#clubTabs button:nth-child(even){--clubColor:#c2aaff}
+#clubTabs button span{font-size:1rem;color:#b4c1d6;white-space:nowrap}
+#clubTabs button[aria-pressed=true]{color:white;background:#213343;background:color-mix(in srgb,var(--clubColor) 13%,#111a2a);border-color:var(--clubColor)}
+#clubTabs button[aria-pressed=true] span{color:var(--clubColor)}
+#clubTabs button:hover{color:white;background:#273347}
+#leagueHome #clubTabs button:focus-visible{outline-offset:-4px}
+#clubFeature{isolation:isolate;position:relative;min-height:300px;background:#101a28;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.gameArt,.gameArt:after,.gameArt img{position:absolute;inset:0;width:100%;height:100%}
+.gameArt{z-index:-2;background:#0e192a}
+.gameArt img{width:72%;left:auto;object-fit:cover;object-position:50% 46%}
+.gameArt:after{content:"";background:linear-gradient(90deg,#0e192a 27%,rgba(14,25,42,.88) 35%,rgba(14,25,42,.42) 48%,transparent 68%),linear-gradient(0deg,#07101e55,transparent 42%)}
+.gameArt:before{content:"";position:absolute;z-index:1;inset:0 57% 0 0;pointer-events:none;opacity:.23;background:repeating-linear-gradient(116deg,#7993b516 0 2px,transparent 2px 10px);mask-image:linear-gradient(90deg,black,transparent)}
+.clubRecap{width:clamp(342px,41%,480px);padding:26px clamp(18px,3.3vw,42px)}
+.gameMeta{gap:12px;color:#c8d3e6;text-transform:uppercase;font:700 1rem/1 Condensed,sans-serif;letter-spacing:.065em;margin-bottom:13px}
+.gameMeta b{color:var(--team)}
+.gameMeta span{border-left:1px solid #687387;padding-left:12px}
+.clubRecap h2,.opponentLine{display:flex;align-items:center;justify-content:space-between;gap:16px;text-transform:uppercase}
+.clubRecap h2 span,.opponentLine span{overflow-wrap:anywhere}
+.clubRecap h2{font-size:clamp(2.5rem,4.4vw,3.8rem)}
+.clubRecap h2 b,.opponentLine b{font:400 clamp(2.45rem,4vw,3.5rem)/1.15 Anton,sans-serif}
+.clubRecap h2 b{color:var(--team)}
+.opponentLine{margin-top:5px;color:#c3cde0;font:italic 900 clamp(2rem,3.5vw,3rem)/.98 Condensed,sans-serif}
+.opponentLine b{font-size:clamp(2.1rem,3.45vw,3rem)}
+.homeActions{margin-top:24px;gap:10px}
+.homeActions>*{min-height:46px;gap:8px;justify-content:center;font:800 1rem/1 Barlow,sans-serif;padding:0 18px}
+.homeActions .playReel{background:var(--team);color:#091222}
+.homeActions .latestGame{background:#243348;color:#fff}
+.homeActions .playReel:hover{background:white}
+.homeActions .latestGame:hover,#clubGames a:hover,#clubRoster a:hover{background:#293c55}
+.homeActions svg,.homeTitle a svg,#clubDetail a>svg{width:16px;height:16px;flex:none}
+.loadingClub,#clubNotice,.podiumEmpty{padding:16px;color:#c2cde1}
+#clubNotice button,.loadingClub button{min-height:44px;color:var(--green);margin-left:12px}
+#mvpPodium{padding:14px 0 24px}
+.homeTitle{gap:16px;min-height:54px;margin-bottom:5px}
+.homeTitle h2{font-size:clamp(1.75rem,2.3vw,2.2rem);gap:10px;overflow-wrap:anywhere}
+.homeTitle h2 svg{width:26px;height:26px;color:var(--gold);flex:none}
+.homeTitle span{color:#aab9d0;font-size:.94rem}
+.homeTitle a{margin-left:auto;gap:3px;min-height:44px;color:var(--team);white-space:nowrap;font-size:.98rem}
+#mvpPodium .homeTitle a,.moreTies{color:var(--gold)}
+.homeTitle a:hover{text-decoration:underline}
+#podiumCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.podiumCard{position:relative;display:block;min-width:0;isolation:isolate;--edge:17px;--cut:polygon(0 0,calc(100% - var(--edge)) 0,100% var(--edge),100% 100%,var(--edge) 100%,0 calc(100% - var(--edge)));--metal:var(--gold);--shade:#87501e;--light:#fff1b1;--deep:#4b321a;transition:transform .2s}
+.medal2{--metal:var(--silver);--shade:#465f8b;--light:#e8f5ff;--deep:#233355}
+.medal3{--metal:var(--bronze);--shade:#934c34;--light:#ffdcc2;--deep:#52281c}
+.podiumCard:before,.podiumPlate{clip-path:var(--cut)}
+.podiumCard:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(118deg,var(--shade),var(--light) 23%,var(--shade) 46%,var(--metal) 72%,var(--shade) 96%)}
+.podiumPlate{height:clamp(158px,14.5vw,200px);margin:2px;isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;background:linear-gradient(110deg,var(--deep),#121a28 61%,#0d1524)}
+.podiumPlate:before,.podiumPlate:after{content:"";position:absolute;inset:0;pointer-events:none}
+.podiumPlate:before{z-index:-1;background:radial-gradient(circle at 27% 37%,var(--shade),transparent 47%),repeating-linear-gradient(118deg,#ffffff09 0 2px,transparent 2px 9px);mask-image:linear-gradient(90deg,black,transparent 95%)}
+.podiumPlate:after{background:linear-gradient(108deg,transparent 25%,#ffffff30 47%,transparent 64%);transform:translateX(-110%);transition:transform .55s ease}
+.podiumCourt{position:absolute;left:-10%;top:-28%;width:73%;aspect-ratio:1;border:1px solid var(--metal);border-radius:50%;opacity:.32;transform:rotate(-28deg) scaleY(.78);box-shadow:0 0 0 4px var(--deep),0 0 0 6px var(--metal),0 0 0 17px var(--deep),0 0 0 18px var(--metal)}
+.podiumCourt:after{content:"";position:absolute;inset:8%;border:2px dashed var(--metal);border-radius:50%}
+.homePortrait{display:flex;align-items:flex-end;justify-content:center;overflow:hidden;pointer-events:none}
+.podiumPlate .homePortrait{position:absolute;left:0;bottom:0;width:53%;height:98%;mask-image:linear-gradient(black 78%,transparent)}
+.homePortrait img,.homePortrait svg.kit{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.homePortrait .podiumPhoto+svg{display:none}
+.podiumPlate .homePortrait svg.kit{width:80%;height:88%;transform:rotate(-7deg)}
+.podiumSeed{position:absolute;top:0;left:0;min-width:40px;text-align:center;color:#101523;padding:6px 5px 13px;font:italic 900 2rem/1 Condensed,sans-serif;background:linear-gradient(118deg,var(--light),var(--metal));clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%)}
+.podiumInfo{position:relative;width:47%;padding-right:10px;display:flex;flex-direction:column}
+.podiumClub{color:var(--metal);font:700 clamp(.9rem,1.3vw,1.08rem)/1.15 Condensed,sans-serif;letter-spacing:.045em;text-transform:uppercase}
+.podiumClub b{white-space:nowrap}
+.podiumName,.podiumClub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.podiumName{font:italic 900 clamp(1.75rem,3.1vw,2.8rem)/1.12 Condensed,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:3px 0 8px}
+.podiumNumbers{display:flex;align-items:center;gap:12px}
+.podiumNumbers b{font:400 clamp(2rem,3vw,2.65rem)/1.1 Anton,sans-serif;color:var(--metal)}
+.podiumMove{display:flex;color:#d3deee;font:700 1rem/1.15 Condensed,sans-serif;text-transform:uppercase;white-space:nowrap}
+.podiumMove.up{color:var(--green)}.podiumMove.down{color:#ffa19a}
+.moreTies{display:inline-flex;align-items:center;min-height:44px}
+#clubDetail{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;margin-top:22px}
+#clubDetail section{min-width:0}
+#clubRoster a,#clubGames a,.rosterKeys{display:grid;align-items:center;gap:14px;border-top:1px solid var(--line);min-height:60px}
+#clubGames a{grid-template-columns:55px 1fr 18px 68px 16px}
+#clubGames time,.rosterKeys,.rosterWho small{color:#bdc9dc;font-size:.88rem;font-weight:500}
+#clubGames span,.rosterWho{overflow-wrap:anywhere}
+#clubGames .markW{color:var(--green)}#clubGames .markL{color:#ffa19a}
+#clubGames strong{font:700 1.45rem/1 Condensed,sans-serif}
+#clubRoster a,.rosterKeys{grid-template-columns:44px 1fr repeat(3,52px) 16px}
+#clubRoster b,.rosterKeys span{text-align:right}
+.rosterKeys{min-height:32px;text-transform:uppercase;font:700 .82rem/1 Condensed,sans-serif;letter-spacing:.07em}
+.rosterKeys span:first-child{grid-column:1/3;text-align:left}
+#clubRoster .homePortrait{width:44px;height:44px;background:#1a2537}
+#clubRoster svg.kit{height:90%}
+#clubDetail a>svg{color:#a9b6ca}
+#homeCinema{padding:0;border:1px solid var(--line);width:min(95vw,1000px);max-height:95dvh;background:var(--ink);color:white;margin:auto}
+#homeCinema::backdrop{background:rgba(0,0,0,.89)}
+#homeCinema>div{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 4px 16px}
+#homeCinema button{width:46px;height:46px;font-size:1.9rem;color:white}
+#homeCinema video{display:block;width:100%;max-height:76dvh;aspect-ratio:16/9;background:black}
+#homeCinema a{padding:10px;display:block;color:var(--green)}
+@media(hover:hover){.podiumCard:hover{transform:translateY(-4px)}.podiumCard:hover .podiumPlate:after{transform:translateX(110%)}}
+@media(max-width:1050px){
+ #clubDetail{gap:28px}
+ #clubRoster a,.rosterKeys{grid-template-columns:38px 1fr repeat(3,40px) 14px;gap:10px}
+ #clubRoster .homePortrait{width:38px;height:40px}
+ #clubGames a{gap:8px}
+ .homeActions>*{padding:0 12px}
+ #podiumCards{gap:10px}
+ .podiumSeed{font-size:1.6rem;min-width:32px}
+ .podiumNumbers{gap:6px}
+}
+@media(max-width:900px){
+ #clubDetail{grid-template-columns:1fr;gap:16px}
+ #clubFeature{min-height:265px}
+ .gameArt img{width:80%;object-position:50% 50%}
+ .gameArt:after{background:linear-gradient(90deg,#0e192a 16%,rgba(14,25,42,.94) 29%,rgba(14,25,42,.35) 55%,transparent 90%)}
+ #clubTabs{margin-top:12px}
+ .homeActions{margin-top:16px}
+ .podiumPlate{height:200px;align-items:end;justify-content:center}
+ .podiumPlate .homePortrait{left:0;width:100%;height:64%;top:0;bottom:auto;mask-image:linear-gradient(black 71%,transparent)}
+ .podiumCourt{top:-21%;left:-12%;width:122%}
+ .podiumInfo{width:100%;text-align:center;padding:5px 6px 12px;background:linear-gradient(transparent,#101723 25%)}
+ .podiumName{font-size:1.65rem;order:-1;margin:0}
+ .podiumClub{font-size:.85rem}
+ .podiumNumbers{justify-content:center;gap:8px;margin-top:6px}
+ .podiumNumbers b{font-size:1.5rem}
+ .podiumMove{font-size:.86rem}
+}
+@media(max-width:720px){
+ #leagueHome .wrap{width:calc(100% - 32px)}
+ .homeBar .wrap{height:54px;gap:6px}
+ .homeBar nav{gap:14px}
+ .homeBar nav a{font-size:.86rem}
+ .homeBar nav a.homeKit{display:none}
+ .homeBar h1{font-size:1.6rem;gap:5px}
+ .homeBar h1 i{height:18px;width:17px;background:repeating-linear-gradient(90deg,var(--green) 0 3px,transparent 3px 7px)}
+ #clubTabs{gap:4px}
+ #clubTabs button{min-height:48px;gap:8px}
+ #clubTabs button strong{font-size:1.32rem}
+ #clubTabs button span{font-size:.88rem}
+ .gameMeta{font-size:.82rem;gap:8px}
+ .gameMeta span{padding-left:8px}
+ .gameArt img{width:100%;object-position:48% 50%}
+ .gameArt:after{background:linear-gradient(90deg,#0b1424eb 2%,#091425aa 49%,transparent 88%),linear-gradient(0deg,#0a1422cf,transparent 65%)}
+ #clubFeature{min-height:238px}
+ .clubRecap{width:100%;padding:18px 16px}
+ .clubRecap h2,.opponentLine,.gameMeta{max-width:65%}
+ .clubRecap h2{font-size:2.15rem}
+ .opponentLine{font-size:1.75rem}
+ .clubRecap h2 b{font-size:2rem}
+ .opponentLine b{font-size:1.8rem}
+ .homeActions{margin-top:20px;gap:6px}
+ .homeActions>*{padding:0 14px;min-height:44px;font-size:.9rem}
+ .homeTitle{min-height:44px;gap:10px}
+ .homeTitle h2{gap:6px;font-size:1.65rem}
+ .homeTitle h2 svg{width:22px;height:22px}
+ .homeTitle a,.homeTitle span{font-size:.84rem}
+ #mvpPodium{padding:10px 0 16px}
+ #podiumCards{gap:7px}
+ .podiumCard{--edge:10px}
+ .podiumSeed{font-size:1.3rem;min-width:26px;padding:4px 4px 9px}
+ .podiumName{font-size:clamp(1.22rem,5.7vw,1.6rem);margin-bottom:2px}
+ .podiumPlate{height:clamp(176px,46vw,220px)}
+ .podiumClub{font-size:.76rem}
+ .podiumInfo{padding-bottom:10px}
+ .podiumNumbers{gap:6px}
+ .podiumNumbers b{font-size:1.35rem}
+ .podiumMove{font-size:.79rem}
+ #clubDetail{margin-top:12px}
+ #clubGames a,#clubRoster a{min-height:56px}
+}
+@media(max-width:420px){
+ .homeBar nav{gap:10px}
+ .homeBar nav a{font-size:.8rem}
+ .gameMeta{max-width:100%;flex-wrap:wrap}.gameMeta>*{white-space:nowrap}.clubRecap h2,.opponentLine{max-width:76%}
+ #clubRoster a,.rosterKeys{grid-template-columns:36px 1fr repeat(3,32px) 13px;gap:7px}
+ #clubRoster .homePortrait{width:36px;height:38px}
+ .homeTitle h2{font-size:1.48rem}
+ .homeTitle{gap:7px}
+ .homeTitle a,.homeTitle span{font-size:.8rem}
+ .homeActions>*{padding:0 10px}
+}
+@media(max-width:365px){
+ .homeBar nav{gap:7px}.homeBar nav a{font-size:.74rem}
+ .homeBar h1{font-size:1.35rem}
+ .homeTitle h2{font-size:1.3rem;gap:3px}
+ .homeTitle h2 svg{width:17px;height:17px}
+ .homeTitle a,.homeTitle span{font-size:.74rem}
+ .homeTitle a{gap:0}
+ .clubRecap{padding:16px 10px}
+ .clubRecap h2{font-size:1.9rem}
+ .homeActions>*{padding:0 8px}
+ .podiumInfo{padding-inline:3px}
+ .podiumNumbers b{font-size:1.25rem}
+ .podiumMove{font-size:.73rem}
+ #clubGames a{grid-template-columns:44px 1fr 16px 58px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ #leagueHome *,#leagueHome *:before,#leagueHome *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+.homeBottom{display:none}
+.filmScope{margin-top:8px;font-size:.91rem;color:#d7dfef}
+.filmScope+.homeActions{margin-top:14px}
+@media(max-width:720px){
+ #leagueHome .homeBar nav a.rankNav{display:flex}
+ .homeBottom{display:flex;justify-content:center;margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+ .homeBottom a{display:flex;min-height:44px;align-items:center;gap:8px;color:var(--green)}
+ .homeBottom svg{width:17px;height:17px}
+ .filmScope{font-size:.79rem}
+}

@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  if(document.getElementById('leagueHome'))return;
   const root = new URL('../', document.currentScript.src);
   const card = document.querySelector('#card');
   const host = card || document.querySelector('#profile');

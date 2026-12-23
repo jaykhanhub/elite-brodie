@@ -143,7 +143,8 @@ function mvpScore(played,teamGames){
  const stops=valid(STL,BLK)?7*Math.min(1,(STL+BLK)/(4*g)):null;
  const results=played.map(({match:m})=>{
    const scored=m.result??m.pts;
-   return valid(scored,m.against)?Math.sign(scored-m.against):null;
+   const allowed=m.resultAgainst??m.against;
+   return valid(scored,allowed)?Math.sign(scored-allowed):null;
  });
  const wins=results.filter(x=>x===1).length,ties=results.filter(x=>x===0).length;
  const parts=[
