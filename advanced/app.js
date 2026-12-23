@@ -14,8 +14,6 @@ const tag=p=>esc(p.clubName)+' · #'+p.jersey;
 const portrait=p=>p.photo?'<img class="portrait" alt="" src="'+esc(p.photo)+'">':'';
 const podium=row=>(row.tied?'T':'')+(row.place||'–');
 const display=n=>Number.isFinite(n)?n.toFixed(1):'–';
-const total=(games,k)=>games.every(g=>Number.isFinite(g[k]))?games.reduce((a,g)=>a+g[k],0):null;
-const per=(games,k)=>display(total(games,k)==null?null:total(games,k)/games.length);
 const best=(p,k)=>p.games.filter(g=>Number.isFinite(g[k])).sort((a,b)=>b[k]-a[k]||b.game-a.game);
 const leaderLink=(k,p)=>'../leaders/index.html#'+new URLSearchParams({stat:k,mode:'avg',pick:p.id});
 document.addEventListener('error',e=>{if(e.target.matches?.('img.portrait'))e.target.remove()},true);
@@ -24,12 +22,11 @@ function card(){
  const el=$('#featured');
  const g=best(p,'GmSc')[0];
  const number=view==='chart'?format(p.avg,'USG%','avg'):view==='highs'?(g?display(g.GmSc):'–'):display(r.score);
- const label=view==='chart'?'Usage estimate':view==='highs'?'Best Game Score':'Total Game Score';
+ const label=view==='chart'?'Usage estimate':view==='highs'?'Best Game Score':'MVP score / 100';
  const title=view==='mvp'?'MVP rank '+podium(r):p.name;
  const roster=players.find(x=>x!==p);
  const duel=roster?'../compare/index.html#'+p.id+'/'+(active().find(row=>row.p!==p)?.p.id||roster.id)+'/avg/advanced':'';
- const badges=view==='mvp'?['PPG','RPG','APG'].map((key,i)=>[key,per(list,['PTS','REB','AST'][i])]):
-   [['TS%',display(p.avg['TS%'])+(p.avg['TS%']==null?'':'%')],['GmSc',display(p.avg.GmSc)],['PER est.',display(p.avg.PER)]];
+ const badges=[['TS%',display(p.avg['TS%'])+(p.avg['TS%']==null?'':'%')],['GmSc',display(p.avg.GmSc)],['PER est.',display(p.avg.PER)]];
  el.className=medals[r.place-1]||'plain';
  el.innerHTML='<div class="foil"><div class="insert"><div class="art"><span class="rings"></span><div class="rays"></div>'+
    '<div class="suit">'+portrait(p)+uniform(p,side(p)?'right':'left',esc)+'</div><span class="glint"></span></div>'+
@@ -38,7 +35,24 @@ function card(){
    '<div class="headline"><b>'+number+'</b><span>'+label+'<small>'+list.length+' game'+(list.length===1?'':'s')+'</small></span></div></div>'+
    '<div class="trio">'+badges.map(([key,val])=>'<span><b>'+val+'</b>'+key+'</span>').join('')+'</div>'+
    '<div class="playerActions"><a href="'+esc(p.profile)+'">Profile</a>'+(duel?'<a href="'+esc(duel)+'">Compare</a>':'')+'</div></div></div>';
+ if(view==='mvp'){
+   const breakdown=window.Advanced.breakdown(r,{hub:true});
+   el.querySelector('.trio').replaceWith(breakdown);
+   el.querySelector('.playerActions a').href=p.profile+'/advanced';
+   el.querySelector('.playerActions a').textContent='Season profile';
+ }
  $('#announce').textContent=p.name+', '+p.clubName+'. '+label+' '+number;
+}
+function revealMath(){
+ if(view!=='mvp'||matchMedia('(max-width:760px)').matches)return;
+ const card=$('#featured'),bio=card.querySelector('.bio'),grid=card.querySelector('.mvpGrid');
+ const expanded=card.querySelector('.mvpMath:not([hidden]),.mvpFactor[open]');
+ if(!expanded||!bio||!grid)return;
+ const top=bio.getBoundingClientRect().top;
+ if(top<0||expanded.getBoundingClientRect().bottom>innerHeight){
+   const offset=expanded.getBoundingClientRect().bottom-top<innerHeight-16?top:grid.getBoundingClientRect().top;
+   window.scrollBy({top:offset-12,behavior:'instant'});
+ }
 }
 function move(row){
  if(row.place==null||week===0)return '·';
@@ -47,16 +61,29 @@ function move(row){
 }
 function mvp(){
  const rows=active();
- const top=Math.max(1,...rows.map(r=>r.score));
- return '<p class="caption">Ranked by total Game Score through this '+(weeks[week].label.startsWith('Week')?'week':'round')+'. Each game counts once.</p>'+
+
+ return '<p class="caption">Choose a player to see their six scores and games played. The ladder covers all games through this '+(weeks[week].label.startsWith('Week')?'week':'round')+'.</p>'+
  '<div class="race labels"><span>Rank</span><span>Player</span><span>GP</span><span>Move</span><span>Score</span></div>'+
  rows.map(r=>{
    const p=r.p;
    return '<button class="race entry '+(medals[r.place-1]||'plain')+'" data-player="'+p.id+'" style="--accent:'+tone(p)+'" aria-pressed="'+(p===chosen)+'">'+
     '<strong>'+podium(r)+'</strong><span class="identity"><span class="avatar">'+portrait(p)+'<span class="digit">'+p.jersey+'</span></span>'+
-    '<span>'+esc(p.name)+'<small>'+tag(p)+'</small></span>'+(r.score>0?'<i class="track"><i style="width:'+100*r.score/top+'%"></i></i>':'')+'</span>'+
+    '<span>'+esc(p.name)+'<small>'+tag(p)+'</small></span>'+(r.score>0?'<i class="track"><i style="width:'+r.score+'%"></i></i>':'')+'</span>'+
     '<span>'+r.played.length+'</span><span>'+move(r)+'</span><b>'+display(r.score)+'</b></button>';
- }).join('')+'<p class="caption foot">Movement compares ranks with the previous listed period. Equal scores share a rank.</p>';
+ }).join('')+'<div class="raceFoot"><p class="caption foot">Movement since the previous period. Equal scores share a rank. Missing categories stay unranked.</p><button id="saveScores">Save CSV</button></div>';
+}
+function download(){
+ const table=[['Period','Rank','Player','Team','Games played','Team games',...window.Advanced.weights.map(([name,cap])=>name+' / '+cap),'Base','Availability factor','MVP / 100','Rank change']];
+ for(const r of active())table.push([weeks[week].label,r.place,r.p.name,r.p.clubName,r.played.length,r.teamGames,...r.parts,r.base,r.factor,r.score,r.move]);
+ const csv=table.map(row=>row.map(v=>{
+   const text=String(v??'');
+   const value=typeof v==='string'&&/^\s*[=+@-]/.test(text)?"'"+text:text;
+   return '"'+value.replaceAll('"','""')+'"';
+ }).join(',')).join('\r\n');
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+ link.download='MVP ladder - '+weeks[week].label+'.csv';
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),20000);
 }
 function chart(){
  const dots=players.filter(p=>[p.avg['USG%'],p.avg['TS%']].every(Number.isFinite));
@@ -117,10 +144,13 @@ Promise.resolve(window.leagueData).then(data=>{
  init();
  $('#loaded').hidden=false;$('#loading').hidden=true;
  $('#select').onchange=e=>{
-   if(view==='mvp'){week=Number(e.target.value);chosen=active()[0].p}
+   if(view==='mvp'){week=Number(e.target.value);if(!active().some(row=>row.p===chosen))chosen=active()[0].p}
    else chosen=players.find(p=>p.id===e.target.value);
    render();
  };
+ $('#featured').addEventListener('toggle',e=>{
+   if(e.target.matches('.mvpFactor[open]'))revealMath();
+ },true);
  document.addEventListener('click',e=>{
    let b=e.target.closest('button');
    if(b?.classList.contains('dot')&&e.detail>0){
@@ -132,10 +162,17 @@ Promise.resolve(window.leagueData).then(data=>{
      b=[...document.querySelectorAll('.dot')].sort((a,c)=>distance(a)-distance(c))[0];
    }
    if(!b)return;
+   if(b.classList.contains('mvpTile'))revealMath();
+   if(b.id==='saveScores')download();
    if(b.dataset.view){view=b.dataset.view;week=weeks.length-1;render()}
    if(b.dataset.player){
      chosen=players.find(p=>p.id===b.dataset.player);
+     const selected=$('#featured .mvpTile[aria-pressed="true"]')?.dataset.part;
+     const expanded=$('#featured .mvpFactor')?.open;
      render(view==='mvp');
+     if(selected!=null)$('#featured .mvpTile[data-part="'+selected+'"]')?.click();
+     if(expanded&&$('#featured .mvpFactor'))$('#featured .mvpFactor').open=true;
+     revealMath();
      $('#content [aria-pressed=true]')?.focus({preventScroll:true});
    }
  });

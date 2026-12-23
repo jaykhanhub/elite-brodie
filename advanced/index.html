@@ -7,11 +7,13 @@
 <meta name="theme-color" content="#090e17">
 <meta name="description" content="Follow the weekly MVP race, compare usage with true shooting and relive each player’s best games.">
 <link rel="stylesheet" href="../leaders/style.css?v=advanced">
-<link rel="stylesheet" href="style.css">
-<script defer src="model.js"></script>
+<link rel="stylesheet" href="style.css?v=mvp">
+<link rel="stylesheet" href="breakdown.css">
+<script defer src="model.js?v=mvp"></script>
+<script defer src="breakdown.js"></script>
 <script defer src="../leaders/source.js?v=advanced"></script>
 <script defer src="../compare/jersey.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=mvp"></script>
 </head>
 <body>
 <header><div class="shell top">
@@ -40,6 +42,7 @@
    <p>Choose a stat to open the rankings.</p>
    <div id="terms"></div>
    <details><summary>How the numbers work</summary>
+    <p>The MVP ladder uses a custom 100-point score. Individual stats come from the game reports and film review. Team wins use final scores. Open any category on the player card for its calculation. Open the games played row to see the attendance adjustment.</p>
     <p>Game Score combines points, shooting, rebounds, assists, steals, blocks, fouls and turnovers. Totals add the scores. Per game divides by appearances. Rates pool the raw attempts.</p>
     <p>Usage compares shots, 0.44 times free throw attempts and turnovers to team plays over the same games, adjusted for minutes. A player with zero turnovers has no assist ratio.</p>
     <p>PER uses the available rosters and team totals. We estimate pace from field goal attempts, offensive rebounds, free throws and turnovers per minute. Each game uses the season’s team pace and assist rate. The minutes-weighted average is 15. Estimates can change as games come in.</p>
