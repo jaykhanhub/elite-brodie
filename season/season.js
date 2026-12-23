@@ -78,7 +78,8 @@ function stopFilm(){
 function comparisonPanels(p,comps){
   const sample=p.GP===1?'One game so far · Early read':'Based on '+p.GP+' games · Compare the plays';
   const tabs='<div class="cardTabs" role="group" aria-label="Player card view"><button aria-controls="statsPanel" id="statsButton">Game log</button>'+
-    '<button aria-controls="nbaPanel" id="nbaButton"><span aria-hidden="true">'+comps.map(c=>'<img src="'+c.img+'" alt="">').join('')+'</span>NBA comps</button></div>';
+    '<button aria-controls="nbaPanel" id="nbaButton"><span aria-hidden="true">'+comps.map(c=>'<img src="'+c.img+'" alt="">').join('')+'</span>NBA comps</button>'+
+    '<button aria-controls="advancedPanel" id="advancedButton">Advanced</button></div>';
   const body='<section id="nbaPanel" aria-label="NBA style matches" hidden><p id="sample">'+sample+'</p>'+
     comps.map(c=>'<article><a class="photo" href="'+c.profile+'" target="_blank" rel="noopener" aria-label="'+c.nba+' on NBA.com"><img src="'+c.img+'" alt="'+c.nba+'"></a>'+
       '<div><small>'+c.trait+'</small><h3>'+c.nba+'</h3><p>'+c.text+'</p><div class="playDates">'+
@@ -90,21 +91,23 @@ function comparisonPanels(p,comps){
   return {tabs,body,film};
 }
 function wireCard(p,comps,initial){
-  const buttons=[$('#statsButton'),$('#nbaButton')];
+  const buttons=[$('#statsButton'),$('#nbaButton'),$('#advancedButton')];
+  const sections=['','nba','advanced'];
   let lastPlay;
-  function pane(isNBA,write){
+  function pane(section,write){
     stopFilm();
-    $('#statsPanel').hidden=isNBA;
-    $('#nbaPanel').hidden=!isNBA;
+    $('#statsPanel').hidden=section!=='';
+    $('#nbaPanel').hidden=section!=='nba';
+    $('#advancedPanel').hidden=section!=='advanced';
     $('#filmPanel').hidden=true;
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',isNBA===!!i));
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',section===sections[i]));
     if(write){
-      const target='#'+slug(p)+(isNBA?'/nba':'');
+      const target='#'+slug(p)+(section?'/'+section:'');
       try{history.replaceState(history.state,'',target)}catch{location.hash=target}
     }
     modal.scrollTop=0;
   }
-  buttons.forEach((b,i)=>b.onclick=()=>pane(!!i,true));
+  buttons.forEach((b,i)=>b.onclick=()=>pane(sections[i],true));
   function play(c,x){
     const v=$('#seasonVideo'),g=games[x.game],seconds=Math.round(x.time);
     $('#nbaPanel').hidden=true;$('#filmPanel').hidden=false;
@@ -126,8 +129,8 @@ function wireCard(p,comps,initial){
     const comp=comps.find(c=>c.plays.some(x=>x.src===button.dataset.play));
     button.onclick=()=>{lastPlay=button;play(comp,comp.plays.find(x=>x.src===button.dataset.play))};
   }
-  $('#backToComps').onclick=()=>{pane(true,false);lastPlay?.focus()};
-  pane(initial,false);
+  $('#backToComps').onclick=()=>{pane('nba',false);lastPlay?.focus()};
+  pane(sections.includes(initial)?initial:'',false);
 }
 function closeCard(){
   stopFilm();
@@ -157,8 +160,8 @@ function route(){
     '<div class="cardBody"><div class="strip">'+tiles(p,[['PTS','PPG'],['REB','RPG'],['AST','APG'],['STL','SPG'],['BLK','BPG']])+'</div>'+
     panels.tabs+'<section id="statsPanel"><div class="splits">'+[['FG','Field goals'],['3P','Threes'],['FT','Free throws'],['DFG','Guarded FG']].map(([k,label])=>
        '<div><span>'+label+'</span><strong>'+p[k]+'</strong><b>'+stat(p,k+'%')+'</b></div>').join('')+'</div>'+
-    '<div class="logRow heading"><h3>Game log</h3><small>Pts</small><small>Reb</small><small>Ast</small></div>'+log.reverse().join('')+'</section>'+panels.body+panels.film+'</div>';
-  wireCard(p,comps,section==='nba');
+    '<div class="logRow heading"><h3>Game log</h3><small>Pts</small><small>Reb</small><small>Ast</small></div>'+log.reverse().join('')+'</section>'+panels.body+panels.film+'<section id="advancedPanel" aria-label="Advanced stats" hidden></section></div>';
+  wireCard(p,comps,section);
   $('.exit').onclick=closeCard;
   if(!modal.open)modal.showModal();
   modal.scrollTop=0;

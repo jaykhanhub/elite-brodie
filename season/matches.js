@@ -5,7 +5,7 @@ window.matches = [
       {
         "nba": "Stephen Curry",
         "trait": "Moving without the ball",
-        "text": "Nine threes in two games. Watch him drift behind the arc for Usman, then slide down the sideline to give Moazzam a passing angle.",
+        "text": "Akhyar took 25 of 41 shots from deep. Watch him drift out for Usman after a miss, then slide down the sideline to open a passing lane for Moazzam.",
         "img": "../nba/stephen-curry.png",
         "profile": "https://www.nba.com/player/201939/stephen-curry",
         "plays": [
@@ -24,7 +24,7 @@ window.matches = [
       {
         "nba": "James Harden",
         "trait": "Drawing help",
-        "text": "He has eight assists. When a second defender steps up, he finds Usman behind the help in the opener and Moazzam trailing in Game 2.",
+        "text": "Eight assists to three turnovers. When the second defender steps up, Akhyar finds Usman behind the help in the opener and Moazzam trailing in Game 2.",
         "img": "../ballerz/nba/james-harden.png",
         "profile": "https://www.nba.com/player/201935/james-harden",
         "plays": [
@@ -48,7 +48,7 @@ window.matches = [
       {
         "nba": "Klay Thompson",
         "trait": "Corner spacing",
-        "text": "Seven makes on 12 threes. He gets to the right corner on the break and shows both hands in the left corner a week later.",
+        "text": "Threes account for 12 of his 26 shots, with seven makes. Daniyal sprints to the right corner on the break, then gets set in the opposite corner a week later.",
         "img": "../nba/klay-thompson.png",
         "profile": "https://www.nba.com/player/202691/klay-thompson",
         "plays": [
@@ -91,7 +91,7 @@ window.matches = [
       {
         "nba": "Alex Caruso",
         "trait": "Reading the passing lane",
-        "text": "Six steals in two games. He steps in front of the pass and looks up immediately, first for Harris and then for Daniyal.",
+        "text": "Zaid had six steals and six assists against one turnover. Watch his eyes after each steal. He finds Harris in the opener and Daniyal a week later.",
         "img": "../nba/alex-caruso.png",
         "profile": "https://www.nba.com/player/1627936/alex-caruso",
         "plays": [
@@ -134,7 +134,7 @@ window.matches = [
       {
         "nba": "Derrick White",
         "trait": "Timing the block",
-        "text": "Two blocks, both with his left hand. He meets a jumper above the lane in the opener and rotates across to catch a layup at release in Game 2.",
+        "text": "Shooters went 3 for 19 against Harris, including one three. Watch his left hand on both blocks, first on a jumper and then at the rim.",
         "img": "../ballerz/nba/derrick-white.png",
         "profile": "https://www.nba.com/player/1628401/derrick-white",
         "plays": [
@@ -177,7 +177,7 @@ window.matches = [
       {
         "nba": "Kevin Love",
         "trait": "Rebound to outlet",
-        "text": "He pulled down 12 rebounds, then 13. Watch how high he keeps the ball so the outlet leaves before the defense can turn.",
+        "text": "Sarim had 25 rebounds and twice as many assists as turnovers. Watch how high Sarim keeps the ball so he can send the outlet before the defense turns.",
         "img": "../nba/kevin-love.png",
         "profile": "https://www.nba.com/player/201567/kevin-love",
         "plays": [
@@ -239,7 +239,7 @@ window.matches = [
       {
         "nba": "Alex Caruso",
         "trait": "Jumping the pass",
-        "text": "An inbound against CLK, a crosscourt pass against the Ballerz. He read both early enough to get the ball to Akhyar before the defense reset.",
+        "text": "Three steals in two games. He reads the inbound against CLK and the crosscourt pass against the Ballerz. Both times he gets the ball to Akhyar early.",
         "img": "../nba/alex-caruso.png",
         "profile": "https://www.nba.com/player/1627936/alex-caruso",
         "plays": [
@@ -263,7 +263,7 @@ window.matches = [
       {
         "nba": "Draymond Green",
         "trait": "Passing from the post",
-        "text": "His five assists included a patient read inside. He held the second defender just long enough for Daniyal to slip down the baseline.",
+        "text": "Five assists without a turnover in his one Elite appearance. Watch Usman hold the second defender until Daniyal slips down the baseline.",
         "img": "../nba/draymond-green.png",
         "profile": "https://www.nba.com/player/203110/draymond-green",
         "plays": [
@@ -296,7 +296,7 @@ window.matches = [
       {
         "nba": "James Harden",
         "trait": "Creating off the drive",
-        "text": "Seven assists without a turnover. He gets two defenders to follow him into the paint, then finds Sarim alone on the baseline.",
+        "text": "Moazzam went 3 for 6 at the line with seven assists and no turnovers. When two defenders follow him into the paint, Sarim is open on the baseline.",
         "img": "../ballerz/nba/james-harden.png",
         "profile": "https://www.nba.com/player/201935/james-harden",
         "plays": [

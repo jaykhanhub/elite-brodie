@@ -24,6 +24,9 @@ const sections={
   splits:[['H1','First half pts'],['H2','Second half pts'],['PITP','Points in paint'],['ORB','Off. rebounds'],['DRB','Def. rebounds'],['REB','Rebounds'],['+/-','Plus/minus']],
   grades:[['DScore','Defense /100'],['Position','Positioning /40'],['Contest','Contests /25'],['Stops','Stops /20'],['Result','Shot results /15']]
 };
+const advanced=window.Advanced;
+if(advanced)sections.advanced=Object.entries(advanced.info).map(([key,meta])=>[key,meta.label,meta.neutral?0:meta.low?-1:1]);
+else $('[data-view="advanced"]').hidden=true;
 const visual=['left','right'];
 const names=Object.keys(clubs);
 const roles={'../':[0,12],'../ballerz/':[12,23],'../unc-squad/':[2],'../morts/':[2]};
@@ -45,7 +48,7 @@ function readGame(club,match,index){
     match.link=match.link.replace(/index[.]html$/, '');
     const script=document.createElement('script');
     script.async=false;
-    script.src=match.link+'data.js?v=review';
+    script.src=match.link+'data.js?v=advanced';
     script.onload=()=>{
       if (!window.ELITE?.people) return reject(Error('No game data'));
       club.games[index]=window.ELITE;
@@ -69,6 +72,7 @@ function selectedStats(i){
     data[k]=games.some(g=>!Number.isFinite(g.mark?.[j]))?null:Math.round(games.reduce((sum,g)=>sum+Math.round(g.mark[j]*10),0)/games.length)/10;
   });
   for(const k of ['FG','2P','3P','FT','DFG']) data[k]=[total[k+'M'],total[k+'A']].every(Number.isFinite)?total[k+'M']+'/'+total[k+'A']:null;
+  if(total.TO===0 && Number.isFinite(total.AST))data.noTurnovers=total.AST+' AST / 0 TO';
   return data;
 }
 function format(k,v){
@@ -117,16 +121,18 @@ function row({key,label,values,valid,winner,lower},both){
   const scale=Math.max(...values.map(v=>Math.abs(v)),.001);
   const basis=key.endsWith('%')?key.slice(0,-1):'';
   const portions=both.map((s,i)=>{
-    const ratio=s[basis];
+    const ratio=key==='AST/TO'?s.noTurnovers:s[basis];
     const best=winner===visual[i];
     const w=values[i]==null||!valid?0:100*Math.abs(values[i])/scale;
-    const amount='<b>'+escapeHtml(format(key,s[key]))+'</b>'+(best?'<span class="check">'+icon('tick')+'</span>':'');
-    const sub=ratio?'<small>'+ratio+'</small>':'';
+    const shown=advanced?.info[key]?advanced.format(s,key,mode):format(key,s[key]);
+    const amount='<b>'+escapeHtml(shown)+'</b>'+(best?'<span class="check">'+icon('tick')+'</span>':'');
+    const sub=ratio?'<small>'+escapeHtml(ratio)+'</small>':'';
     const bar='<span class="rail" aria-hidden="true"><i style="width:'+w+'%"></i></span>';
     return '<td class="'+visual[i]+(best?' better':'')+'"><div class="cell">'+
       '<span class="reading">'+(best?'<i class="sr">Wins, </i>':'')+'<span class="value">'+amount+'</span>'+sub+'</span>'+bar+'</div></td>';
   });
-  return '<tr data-key="'+key+'" data-winner="'+winner+'" class="'+(key==='+/-'&&values.some(n=>n<0)?'signed':'')+'">'+portions[0]+'<th scope="row">'+label+(winner==='tie'?'<small class="tie">Tie</small>':lower&&valid?'<small class="tie lower">Lower wins</small>':'')+'</th>'+portions[1]+'</tr>';
+  const note=advanced?.info[key]?.neutral?'<small class="tie lower">Role stat</small>':winner==='tie'?'<small class="tie">Tie</small>':lower&&valid?'<small class="tie lower">Lower wins</small>':'';
+  return '<tr data-key="'+key+'" data-winner="'+winner+'" class="'+(values.some(n=>n<0)?'signed':'')+'">'+portions[0]+'<th scope="row">'+escapeHtml(label)+note+'</th>'+portions[1]+'</tr>';
 }
 function gradeCards(i){
   const p=pair[i];
@@ -142,6 +148,46 @@ function gradeCards(i){
       ['Offense','Defense','Rebounds'].map((k,j)=>'<span><b>'+g.grades[j]+'</b>'+k+'</span>').join('')+'</div></a>';
   }).join('')+'</div>';
 }
+// Fixed axes let a player keep the same shape when the other side changes.
+function strengths(both){
+  const axes=[['PTS','Points'],['3PM','Threes'],['AST','Assists'],['REB','Rebounds'],['BLK','Blocks'],['STL','Steals']];
+  const pool=mode==='game'?players.flatMap(p=>p.games):players.map(p=>p[mode]);
+  const best=axes.map(([key])=>Math.max(0,...pool.map(s=>s[key]).filter(Number.isFinite)));
+  const center=[180,137];
+  const at=(j,scale)=>{
+    const angle=j*Math.PI/3;
+    return [center[0]+94*scale*Math.sin(angle),center[1]-94*scale*Math.cos(angle)].map(v=>v.toFixed(2));
+  };
+  const grid=[.25,.5,.75,1].map(scale=>'<polygon points="'+axes.map((_,j)=>at(j,scale)).join(' ')+'"/>').join('')+
+    axes.map((_,j)=>'<path d="M'+center+'L'+at(j,1)+'"/>').join('');
+  const areas=both.map((line,i)=>{
+    const pts=axes.map(([key],j)=>Number.isFinite(line[key])?at(j,best[j]?line[key]/best[j]:0):null);
+    const boundary=pts.every(Boolean)?'<polygon points="'+pts.join(' ')+'"/>':'';
+    return '<g class="shape '+visual[i]+'">'+boundary+pts.map(pt=>!pt?'':i?
+      '<rect x="'+(pt[0]-3)+'" y="'+(pt[1]-3)+'" width="6" height="6"/>':
+      '<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="4.5"/>').join('')+'</g>';
+  }).join('');
+  const positions=[[180,16],[316,85],[316,180],[180,251],[44,180],[44,85]];
+  const value=(s,k)=>Number.isFinite(s[k])?format(k,s[k]):'–';
+  const chartLabels=axes.map(([key,label],j)=>{
+    const [x,y]=positions[j];
+    return '<text x="'+x+'" y="'+y+'">'+label.toUpperCase()+'</text><text x="'+x+'" y="'+(y+17)+'">'+
+      '<tspan class="left">'+value(both[0],key)+'</tspan> / <tspan class="right">'+value(both[1],key)+'</tspan></text>';
+  }).join('');
+  const description=pair.map((p,i)=>p.name+' '+nameTag(p)+', '+axes.map(([k,label])=>label+' '+value(both[i],k)).join(', ')).join('. ');
+  const legend=pair.map((p,i)=>'<a class="'+visual[i]+'" href="'+'../advanced/'+(file?'index.html':'')+'#player='+encodeURIComponent(p.id)+'">'+
+    '<span>'+escapeHtml(p.name)+'</span><small>'+escapeHtml(nameTag(p))+'</small><span class="sr">Advanced profile</span></a>').join('');
+  const scope=mode==='game'?'single game':mode==='total'?'season total':'per-game average';
+  return '<section class="radar" aria-label="Player strengths"><div class="radarKey"><h2>Player strengths</h2>'+
+    '<div class="legend">'+legend+'</div><p>Each outer point marks the best '+scope+' across all players.</p></div>'+
+    '<svg viewBox="0 0 360 274" role="img" aria-label="'+escapeHtml(description)+'"><g class="web">'+grid+'</g>'+areas+chartLabels+'</svg></section>';
+}
+function advancedGuide(){
+  const terms=sections.advanced.map(([key,label])=>'<dt>'+escapeHtml(label)+'</dt><dd>'+escapeHtml(advanced.info[key].help)+'</dd>').join('');
+  return '<details class="guide"><summary>Stat guide</summary><dl>'+terms+'</dl></details>'+
+    '<p class="advancedNote">PER and usage are estimates. Role stats don’t count as wins.'+
+    (mode==='total'?' Game Scores are added together.':'')+'</p>';
+}
 function renderTable(){
   const both=[selectedStats(0),selectedStats(1)];
   const rows=sections[view].map(def=>result(def,both));
@@ -150,7 +196,8 @@ function renderTable(){
   const gradeNote=view==='grades'?'<div class="grades">'+gradeCards(0)+gradeCards(1)+'</div><p class="note">'+
     (mode==='game'?'Defensive marks for the selected games.':'Defensive marks averaged across appearances.')+' Tap a grade card for the full report.</p>':'';
   const head='<thead class="sr"><tr><th scope="col">'+pair[0].name+' '+nameTag(pair[0])+'</th><th scope="col">Statistic</th><th scope="col">'+pair[1].name+' '+nameTag(pair[1])+'</th></tr></thead>';
-  $('#numbers').innerHTML='<table aria-label="'+title+'">'+head+'<tbody>'+rows.map(r=>row(r,both)).join('')+'</tbody></table>'+gradeNote;
+  const intro=view==='advanced'?strengths(both)+advancedGuide():'';
+  $('#numbers').innerHTML=intro+'<table aria-label="'+title+'">'+head+'<tbody>'+rows.map(r=>row(r,both)).join('')+'</tbody></table>'+gradeNote;
   $('#status').textContent=pair.map(p=>p.name+', '+teamName(p)).join(' versus ')+'. '+title+'. '+tally;
 }
 function portrait(p){
@@ -272,7 +319,8 @@ function download(){
   for(const group of Object.values(sections)) for(const [k,label] of group){
     if(seen.has(k)) continue;
     seen.add(k);
-    csv.push([label,...data.map(line=>line[k]??'')]);
+    const title=advanced?.info[k]?.percent && !label.includes('%')?label+' (%)':label;
+    csv.push([title,...data.map(line=>line[k]??'')]);
     if(k.endsWith('%')&&data.some(s=>s[k.slice(0,-1)]!=null))csv.push([k.slice(0,-1)+' makes / attempts',...data.map(s=>s[k.slice(0,-1)]??'')]);
   }
   const games=pair.map((_,i)=>selectedGames(i).slice().reverse());

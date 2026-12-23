@@ -21,10 +21,11 @@ window.makeComparison = function makeComparison(teams) {
     for(const k of counts) avg[k]=tenth(total[k],GP);
     return {avg,total};
   }
-  return Object.entries(teams).flatMap(([team,data])=>data.season.people.map(person=>{
+  const players = Object.entries(teams).flatMap(([team,data])=>data.season.people.map(person=>{
     const jersey=String(person.Jersey), name=person.Name, id=team+'-'+jersey;
     const games=person.log.map(({game})=>{
       const match=data.season.games[game];
+      match.teamLine = data.games[game].team;
       const report=data.games[game].people[jersey];
       if (!report || report.name!==name) throw Error('Mismatched player in '+match.opp);
       return {...report.line,GP:1,game,grades:report.grades,mark:report.mark,match,
@@ -34,4 +35,5 @@ window.makeComparison = function makeComparison(teams) {
     const photo=portraits[id]===name.toLowerCase()?'photos/'+portraits[id]+'.webp':null;
     return {team,id,jersey,name,games,photo,...seasonLines(games)};
   }));
+  return window.Advanced ? window.Advanced.enrich(players) : players;
 };

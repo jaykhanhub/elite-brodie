@@ -91,7 +91,7 @@ window.leagueData = (async () => {
     });
   }
   try {
-    const makeComparison = await script(new URL('compare/stats.js?v=leaders',root),'makeComparison');
+    const makeComparison = await script(new URL('compare/stats.js?v=advanced',root),'makeComparison');
     const results = await Promise.allSettled(teams.map(t => readTeam(t,makeComparison)));
     const clubs = Object.create(null), players = [], missing = [];
     results.forEach((result,i) => {
@@ -100,6 +100,7 @@ window.leagueData = (async () => {
       players.push(...result.value.people);
     });
     if(!players.length) throw Error('No game reports available');
+    if(window.Advanced)window.Advanced.enrich(players);
     return structuredClone({clubs,players,missing});
   } finally {frame.remove()}
 })();

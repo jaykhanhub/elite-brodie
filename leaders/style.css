@@ -277,3 +277,12 @@ video{display:block;width:100%;max-height:66dvh;background:black}
  .person{gap:8px}
 }
 @media(max-width:380px){.avatar{display:none}}
+
+.labBar{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:-8px 0 14px;border-block:1px solid var(--line)}
+.labBar a,.labBar button{font-size:.94rem;gap:7px}
+.labBar a{color:var(--gold)}
+.labBar a span{color:var(--mute);font-weight:500}
+.labBar button{color:var(--green)}
+#explainer{font-size:.98rem;color:#d6dfed;margin:-6px 0 16px;max-width:74ch}
+#shortcuts[data-section=advanced] button{padding-inline:9px;font-size:.94rem}
+@media(max-width:760px){.labBar{margin-top:0}.labBar a span{display:none}#shortcuts[data-section=advanced] button{padding-inline:2px;font-size:clamp(.69rem,3.3vw,.92rem)}}

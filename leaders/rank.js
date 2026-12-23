@@ -17,10 +17,13 @@ const groups={
  'Splits':[['H1','First half points'],['H2','Second half points'],['PITP','Points in paint'],['ORB','Offensive rebounds']],
  'Film grades':[['DScore','Defense /100','DEF'],['Position','Positioning /40','POS'],['Contest','Contests /25','CON'],['Stops','Stops /20','STP'],['Result','Shot results /15','RES']]
 };
+const extras=window.Advanced?.info||{};
+if(Object.keys(extras).length)groups.Advanced=Object.entries(extras).map(([k,v])=>[k,v.label,v.short]);
 const lower=new Set(['TO','PF','DFG%','D2','D3']);
+for(const k in extras)if(extras[k].low)lower.add(k);
 const stats=Object.values(groups).flat().map(([key,label,short])=>({key,label,short:short||key,low:lower.has(key)}));
 const grade=key=>groups['Film grades'].some(([id])=>key===id);
-const rate=key=>key.endsWith('%')||key==='D2'||key==='D3';
+const rate=key=>extras[key]?.percent||key.endsWith('%')||key==='D2'||key==='D3';
 const fixed=n=>Math.sign(n)*Math.round((Math.abs(n)+1e-10)*10)/10;
 function metric(line,key){
   const x=line[key];
@@ -34,9 +37,11 @@ function metric(line,key){
     const [m,a]=String(x).split('/').map(Number);
     return a && Number.isFinite(m)?fixed(100*m/a):null;
   }
+  if(extras[key])return Number.isFinite(x)?x:null;
   return Number.isFinite(x)?fixed(x):null;
 }
 function format(line,key,mode){
+  if(extras[key])return window.Advanced.format(line,key,mode);
   const v=metric(line,key);
   if(v==null)return '–';
   if(key==='MIN'&&typeof line[key]==='string')return line[key];
@@ -46,6 +51,10 @@ function format(line,key,mode){
 function gameId(p,g){return p.team+'/'+g.match.id}
 function sample(row,key){
   const line=row.g||row.p.total;
+  if(key==='AST/TO'&&[line.AST,line.TO].every(Number.isFinite))return line.AST+' AST · '+line.TO+' TO';
+  if(key==='DeFG%'&&line.DFGA!=null)return line.DFGA+' guarded';
+  if((key==='3PAr'||key==='FTr')&&line.FGA!=null)return line.FGA+' FGA';
+  if(key==='PER'||key==='USG%')return line.MIN?line.MIN+' min':'';
   if(key==='D2'||key==='D3')return line[key]||'';
   const base=key.slice(0,-1);
   if(['FG','2P','3P','FT','DFG'].includes(base)){

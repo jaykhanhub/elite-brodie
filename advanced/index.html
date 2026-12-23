@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Advanced Stats | Brodie</title>
+<meta name="theme-color" content="#090e17">
+<meta name="description" content="Follow the weekly MVP race, compare usage with true shooting and relive each player’s best games.">
+<link rel="stylesheet" href="../leaders/style.css?v=advanced">
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="../leaders/source.js?v=advanced"></script>
+<script defer src="../compare/jersey.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+ <a class="brand" href="../index.html"><i></i>Brodie</a>
+ <nav><a href="../leaders/index.html">Leaders</a><a href="../compare/index.html">Compare</a></nav>
+</div></header>
+<main class="shell">
+ <div class="heading">
+  <h1>Advanced <em>stats</em></h1>
+  <div class="modes" role="group" aria-label="Advanced views">
+   <button data-view="mvp">MVP ladder</button><button data-view="chart">Efficiency</button><button data-view="highs">Personal bests</button>
+  </div>
+ </div>
+ <div id="loading" role="status">Loading game logs…</div>
+ <noscript>Enable JavaScript to view the stats.</noscript>
+ <p id="notice" hidden></p>
+ <div id="loaded" hidden>
+  <div class="board">
+   <aside id="featured" aria-label="Player card"></aside>
+   <section id="panel" aria-labelledby="panelTitle">
+    <div class="subhead"><h2 id="panelTitle"></h2><select id="select" aria-label="Choose player"></select></div>
+    <div id="content"></div>
+   </section>
+  </div>
+  <section id="metrics" aria-label="Advanced stat guide"><h2>Stat guide</h2>
+   <p>Choose a stat to open the rankings.</p>
+   <div id="terms"></div>
+   <details><summary>How the numbers work</summary>
+    <p>Game Score combines points, shooting, rebounds, assists, steals, blocks, fouls and turnovers. Totals add the scores. Per game divides by appearances. Rates pool the raw attempts.</p>
+    <p>Usage compares shots, 0.44 times free throw attempts and turnovers to team plays over the same games, adjusted for minutes. A player with zero turnovers has no assist ratio.</p>
+    <p>PER uses the available rosters and team totals. We estimate pace from field goal attempts, offensive rebounds, free throws and turnovers per minute. Each game uses the season’s team pace and assist rate. The minutes-weighted average is 15. Estimates can change as games come in.</p>
+    <p>Guarded eFG% counts only assigned shots. Each made three counts as 1.5 makes. A dash means the sample is missing or the rate has no denominator.</p>
+    <p>Formula references <a href="https://www.basketball-reference.com/about/per.html">PER</a> and <a href="https://faq.sports-reference.com/portal/en/kb/articles/basketball-glossary">box score formulas</a></p>
+   </details>
+  </section>
+  <p id="announce" class="sr" aria-live="polite"></p>
+ </div>
+</main>
+</body></html>

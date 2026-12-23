@@ -9,7 +9,7 @@ const file=location.protocol==='file:';
 const kit=document.body.hasAttribute('data-kit');
 const modes={avg:'Per game',total:'Totals',game:'Single games'};
 const names={PTS:'Points',REB:'Rebounds',AST:'Assists',STL:'Steals',BLK:'Blocks', 'DFG%':'Guarded FG %'};
-const scoreLabel=(spec,mode)=>mode==='avg'||grade(spec.key)||['D2','D3'].includes(spec.key)?spec.short:spec.key;
+const scoreLabel=(spec,mode)=>window.Advanced?.info[spec.key]||mode==='avg'||grade(spec.key)||['D2','D3'].includes(spec.key)?spec.short:spec.key;
 const media=$('#cinema'),video=$('#vid');
 const count=(n,k)=>n+' '+k+(n===1?'':'s');
 let data,teams,view,spec,rows,index=0,clips,clipIndex,timer;
@@ -25,7 +25,7 @@ function compareHref(r,other){
  if(!other && data.players.length<2)return '';
  const href='../compare/'+(file||kit?'index.html':'')+'#'+r.p.id;
  if(!other)return href;
- const section=({Shooting:'shooting',Defense:'defense',Splits:'splits','Film grades':'grades'})[statGroup(view.stat)]||'box';
+ const section=({Shooting:'shooting',Defense:'defense',Splits:'splits',Advanced:'advanced','Film grades':'grades'})[statGroup(view.stat)]||'box';
  const games=r.g?[r,other].map(x=>kit?x.g.match.id:x.g.game):[];
  return href+'/'+[other.p.id,view.mode,section,...games].join('/');
 }
@@ -60,7 +60,6 @@ function options(){
  $('#team').append(new Option(teams.length>1?'All teams':data.clubs[teams[0]].name,'all'));
  if(teams.length>1)for(const t of teams)$('#team').append(new Option(data.clubs[t].name,t));
  else $('#team').parentElement.hidden=true;
- $('#shortcuts').innerHTML=Object.entries(names).map(([key,label])=>'<button data-key="'+key+'" aria-label="'+label+'">'+key+'</button>').join('');
 }
 function setGames(){
  const list=$('#game');
@@ -113,7 +112,7 @@ function card(){
   '<div class="ribbon" aria-label="'+esc(heading)+'">'+(top?icon('crown'):'')+'<strong>'+number+'</strong></div>'+
   '<div class="bio"><span class="teamtag">'+esc(heroText)+'</span>'+
    '<h2 class="starName'+long+'">'+esc(p.name)+'</h2>'+
-   '<div class="headline"><b>'+esc(r.value)+'</b><span>'+esc(spec.label)+(view.mode==='avg'&&!rate(view.stat)&&!grade(view.stat)&&view.stat!=='GP'?'<small>per game</small>':'')+'</span></div>'+
+   '<div class="headline"><b>'+esc(r.value)+'</b><span>'+esc(spec.label)+(view.mode==='avg'&&!rate(view.stat)&&!grade(view.stat)&&view.stat!=='GP'&&!['AST/TO','PER'].includes(view.stat)?'<small>per game</small>':'')+'</span></div>'+
    '<p>'+esc(context(r))+(detail?' · '+esc(detail):'')+'</p></div>'+
    '<div class="playerActions">'+(hasFilm?'<button id="watch">'+icon('play')+'Highlights</button>':'')+'<a href="'+esc(r.g?.profile||p.profile)+'">'+(r.g?'Game report':'Profile')+icon('arrow')+'</a></div>'+
    '</div></div><div class="deck">'+
@@ -142,6 +141,16 @@ function choose(i,byButton){
 function render(pick){
  spec=stats.find(s=>s.key===view.stat);
  setGames();
+ const extra=window.Advanced?.info[view.stat];
+ $('#advancedFilter').setAttribute('aria-pressed',!!extra);
+ $('#advancedFilter').textContent=extra?'Box score':'Advanced stats';
+ $('#explainer').hidden=!extra;
+ $('#explainer').textContent=extra?.help||'';
+ const quick=extra?['GmSc','PER','USG%','AST/TO','TOV%','DeFG%']:Object.keys(names);
+ if($('#shortcuts').dataset.section!==(extra?'advanced':'regular')){
+   $('#shortcuts').dataset.section=extra?'advanced':'regular';
+   $('#shortcuts').innerHTML=quick.map(key=>'<button data-key="'+key+'" aria-label="'+(extra?window.Advanced.info[key].label:names[key])+'">'+key+'</button>').join('');
+ }
  for(const kind of ['mode','key'])for(const b of all('[data-'+kind+']'))b.setAttribute('aria-pressed',b.dataset[kind]===(kind==='mode'?view.mode:view.stat));
  rows=rank(data,view);
  index=Math.max(0,rows.findIndex(r=>identity(r)===pick));
@@ -210,6 +219,10 @@ function start(d){
   view[key]=e.target.value;
   if(key==='team')view.game='all';
   render();
+ };
+ $('#advancedFilter').onclick=()=>{
+   $('#stat').value=view.stat=window.Advanced.info[view.stat]?'PTS':'GmSc';
+   render();
  };
  $('#shareBtn').onclick=share;
  $('#csv').onclick=download;
