@@ -220,6 +220,7 @@ modal.addEventListener('cancel',e=>{e.preventDefault();closeCard()});
 modal.addEventListener('click',e=>{if(e.target===modal)closeCard()});
 window.addEventListener('pagehide',stopFilm);
 window.addEventListener('hashchange',route);
-window.addEventListener('pageshow',route);
+// The initial route has already opened the card. Late images must not reset it.
+window.addEventListener('pageshow',event=>{if(event.persisted)route()});
 route();
 })();
