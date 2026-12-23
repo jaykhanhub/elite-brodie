@@ -99,7 +99,7 @@
  .teamAverages .between span{font-size:.73rem;letter-spacing:.02em}
  .controls{display:block;margin:12px 0}
  .controls p{margin:10px 0 0;font-size:.875rem}
- .choices button{padding-inline:6px;font-size:.9rem}
+ .choices button{padding-inline:4px;font-size:.9rem}
  #table th button{padding-inline:9px}
  #table th,#table td{font-size:.92rem;padding-inline:8px}
  #table thead th:first-child{font-size:.8rem}
@@ -113,6 +113,7 @@
  .cardHead h2{font-size:clamp(2.4rem,11vw,4rem)}
 }
 @media(max-width:380px){
+ .choices button{padding-inline:2px;font-size:.82rem}
  .teamAverages h2,#playersTitle{font-size:1.72rem}
  .teamAverages .between span{font-size:.68rem}
  .strip span{font-size:.67rem}

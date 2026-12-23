@@ -14,7 +14,50 @@
     if (className) node.className = className;
     return node;
   };
-  function metrics(p, line) {
+  const percent = value => Number.isFinite(value) ? value.toFixed(1)+'%' : '–';
+  function quickRead(row, line) {
+    const peek = element(card?'button':'span',null,'profilePeek');
+    const position = row?.place ? (row.tied?'T#':'#')+row.place : '–';
+    const score = Number.isFinite(row?.score) ? row.score.toFixed(1) : '–';
+    const cells = [
+      [card?'MVP rank':'Season MVP',position],
+      ['Score / 100',score],
+      [card?'TS%':'Game TS%',percent(line['TS%'])],
+      card?['Est. PER',Advanced.format(line,'PER',mode)]:['Game Score',Advanced.format(line,'GmSc',mode)]
+    ];
+    for(const [label,value] of cells){
+      const cell=element('span',label);
+      cell.append(element('b',value));
+      peek.append(cell);
+    }
+    if(card){
+      peek.setAttribute('aria-controls','advancedPanel');
+      peek.setAttribute('aria-label',cells.map(pair=>pair.join(' ')).join(', ')+'. View advanced stats and season MVP breakdown.');
+      peek.onclick=()=>{
+        const tab=card.querySelector('#advancedButton');
+        tab.click();
+        tab.focus({preventScroll:true});
+      };
+    }
+    return peek;
+  }
+  function statLink(players,p,line,key) {
+    const link=element('a',null,'metricRank');
+    const pick=card?p.id:p.id+'@'+line.match.id;
+    link.href=new URL('leaders/index.html#'+new URLSearchParams({stat:key,mode,pick}),root).href;
+    const value=line[key];
+    if(!Number.isFinite(value)){
+      link.textContent='View '+Advanced.info[key].label+' rankings';
+      return link;
+    }
+    const peers=card?players.map(person=>person.avg):players.flatMap(person=>person.games);
+    const values=peers.map(s=>s[key]).filter(Number.isFinite);
+    const place=1+values.filter(v=>Advanced.info[key].low?v<value:v>value).length;
+    const tied=values.filter(v=>v===value).length>1;
+    link.textContent=(card?'Season rank':'Single-game rank')+' '+(tied?'Tied #':'#')+place+' of '+values.length;
+    return link;
+  }
+  function metrics(p, line, players) {
     const grid = element('div', null, 'advancedGrid');
     const help = element('p', null, 'metricHelp');
     help.setAttribute('aria-live','polite');
@@ -25,7 +68,16 @@
       if (key==='DeFG%' && Number.isFinite(totals.DFGA) && Number.isFinite(totals.DFGM)) {
         text = totals.DFGA ? 'Allowed '+totals.DFGM+' of '+totals.DFGA+' shots. '+text : 'No guarded attempts. '+text;
       }
-      help.textContent = text;
+      if (key==='3PAr' && [totals['3PA'],totals.FGA].every(Number.isFinite))
+        text=totals['3PA']+' of '+totals.FGA+' attempts from three. '+text;
+      if (key==='FTr' && [totals.FTA,totals.FGA].every(Number.isFinite))
+        text=totals.FTA+' FTA on '+totals.FGA+' field goal attempts. '+text;
+      if (key==='STOCKS' && [totals.STL,totals.BLK].every(Number.isFinite))
+        text=totals.STL+' STL and '+totals.BLK+' BLK '+(card?'this season. Values above are per game.':'this game.');
+      if (key==='AST/TO' && totals.TO>0 && Number.isFinite(totals.AST))
+        text=totals.AST+' AST and '+totals.TO+' TO. '+text;
+      if (key==='GmSc' && card) text='Average across '+p.games.length+' game'+(p.games.length===1?'':'s')+'. '+text;
+      help.replaceChildren(statLink(players,p,line,key),element('span',text));
       for (const b of grid.children) b.setAttribute('aria-pressed',b.dataset.metric===key);
     }
     for (const [i,key] of keys.entries()) {
@@ -39,7 +91,17 @@
     help.id='metricHelp';
     describe('GmSc');
     const section=element('div');
-    section.append(grid,help);
+    const sample=element('div',null,'shotSample');
+    for(const [label,value] of [['True shooting',percent(line['TS%'])],['Effective FG',percent(line['eFG%'])]]){
+      const item=element('span',label);
+      item.append(element('b',value));
+      sample.append(item);
+    }
+    const attempts=[totals.FGA,totals.FTA].every(Number.isFinite)?totals.FGA+' FGA / '+totals.FTA+' FTA':'–';
+    const volume=element('span',card?'Season volume':'Game volume');
+    volume.append(element('b',attempts));
+    sample.append(volume);
+    section.append(sample,grid,help);
     return section;
   }
   function highs(p) {
@@ -80,15 +142,14 @@
     if (!num) return;
     const who = host.querySelector('#playerName, .nameBand h2').textContent;
     const detail = element('div', 'Loading stats…', 'advancedDetail');
-    let preview;
+    let heading;
     if (card) {
       card.querySelector('#advancedPanel').replaceChildren(detail);
     } else {
       const panel=element('details');
       panel.id='advanced';
-      const heading=element('summary');
-      preview=element('span');
-      heading.append(element('strong','Advanced stats'),preview);
+      heading=element('summary');
+      heading.append(element('strong','Advanced stats'));
       panel.append(heading, detail);
       host.querySelector('.profileGrid').append(panel);
       openFromLink();
@@ -105,11 +166,22 @@
     try {
       const data = await reports;
       if (!detail.isConnected) return;
+      const partial = Boolean(data.missing?.length);
       const p = data.players.find(person=>person.team===team && String(person.jersey)===num && person.name===who);
       const line=card?p.avg:p.games.find(g=>new URL('index.html',g.match.link).href===new URL('index.html',location.href).href);
       if (!line || !Advanced.info) throw Error('Missing stat line');
-      if (preview) preview.append('Game Score ',element('b', Advanced.format(line,'GmSc','game')));
-      detail.replaceChildren(metrics(p,line),highs(p));
+      const row=Advanced.ladder(data.players).at(-1)?.rows.find(r=>r.p.id===p.id);
+      const peek=quickRead(row,line);
+      const warning=()=>element('p','Partial league · Ranks and estimated PER use the teams that loaded.','partialLeague');
+      if(card)card.querySelector('#statsPanel').prepend(...(partial?[warning(),peek]:[peek]));
+      else heading.append(peek,...(partial?[element('span','Partial league ranks','partialLeague')]:[]));
+      detail.replaceChildren(metrics(p,line,data.players),highs(p));
+      if(row && Advanced.breakdown){
+        const box=element('div',null,'profileMvp');
+        box.append(Advanced.breakdown(row));
+        detail.prepend(box);
+      }
+      if(partial)detail.prepend(warning());
       detail.dataset.who=who.toLowerCase();
       const context=host.querySelector(card?'#nbaPanel #sample':'#matches .between');
       if(context){

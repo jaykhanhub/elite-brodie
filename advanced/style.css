@@ -87,3 +87,28 @@ main{padding-bottom:56px}
 
 @media(min-width:961px){.entry .identity>span:nth-child(2){flex:0 0 110px}.entry .identity .track{min-width:0}}
 @media(max-width:520px){#panel:has(.plot) .subhead,#panel:has(.records) .subhead{display:grid;gap:10px}#panel .subhead select{max-width:100%}}
+
+#featured:has(.raceCalc) .art{height:clamp(205px,19vw,245px)}
+#featured:has(.raceCalc) .starName{margin-bottom:8px;font-size:clamp(2.7rem,3.7vw,3.4rem)}
+#featured:has(.raceCalc) .starName.long{font-size:2rem}
+#featured:has(.raceCalc) .headline b{font-size:2.8rem}
+#featured:has(.raceCalc) .playerActions{margin-top:2px}
+#featured:has(.raceCalc) .mvpHint{margin-top:13px}
+#featured:has(.mvpMath:not([hidden]),.mvpFactor[open]){position:relative;top:auto}
+.raceFoot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0}
+.raceFoot .caption{margin:0}
+#saveScores{color:var(--green);font-size:.94rem;min-width:72px}
+@media(min-width:761px) and (max-width:960px){
+ #featured .insert:has(.raceCalc){padding-inline:3%}
+ #featured:has(.raceCalc) .headline b{font-size:2.1rem}
+ #featured:has(.raceCalc) .starName{font-size:2.3rem}
+ #featured:has(.raceCalc) .playerActions a{font-size:.84rem}
+}
+@media(max-width:760px){
+ #featured:has(.raceCalc) .art{height:clamp(143px,38vw,176px)}
+ #featured:has(.raceCalc) .starName{font-size:clamp(2.1rem,9.4vw,3rem)}
+ #featured:has(.raceCalc) .starName.long{font-size:1.5rem}
+ #featured:has(.raceCalc) .headline b{font-size:clamp(1.9rem,8.8vw,2.6rem)}
+ #featured .raceCalc{padding:0 10px}
+ #featured:has(.raceCalc) .mvpHint{margin:5px 0 8px}
+}

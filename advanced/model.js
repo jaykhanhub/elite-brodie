@@ -117,6 +117,49 @@ function enrich(players){
  per(players);
  return players;
 }
+// Fixed scoring targets keep a new opponent, a new roster or a late outlier
+// from changing the scale. Each point in the breakdown is part of the total.
+const weights=[
+ ['Offense',30],['Defense',25],['Efficiency',15],
+ ['Playmaking',15],['Rebounding',10],['Team success',5]
+];
+function mvpScore(played,teamGames){
+ const g=played.length;
+ const sum=k=>total(played,r=>r[k]);
+ const raw=Object.fromEntries('PTS REB AST TO FGA FTA DFGM DFGA STL BLK'.split(' ').map(k=>[k,sum(k)]));
+ const {PTS,REB,AST,TO,FGA,FTA,DFGM,DFGA,STL,BLK}=raw;
+ const valid=(...values)=>values.every(x=>finite(x)&&x>=0);
+ const position=total(played,r=>r.mark?.[0]);
+ const contest=total(played,r=>r.mark?.[1]);
+ const threes=total(played,defendedThrees);
+ const shots=valid(FTA,FGA)?FGA+.44*FTA:null;
+ const ts=shots>0&&valid(PTS)?PTS/(2*shots):null;
+ const film=valid(position,contest)&&played.every(r=>r.mark[0]<=40&&r.mark[1]<=25)
+  ? 10*(position+contest)/(65*g) : null;
+ // Center an empty assignment sample on 50% eFG. This adjustment only
+ // affects the MVP race. Profiles still show the observed shooting results.
+ const guarded=valid(DFGM,DFGA,threes)&&threes<=DFGM&&DFGM<=DFGA
+  ? (DFGM+.5*threes+4)/(DFGA+8) : null;
+ const stops=valid(STL,BLK)?7*Math.min(1,(STL+BLK)/(4*g)):null;
+ const results=played.map(({match:m})=>{
+   const scored=m.result??m.pts;
+   return valid(scored,m.against)?Math.sign(scored-m.against):null;
+ });
+ const wins=results.filter(x=>x===1).length,ties=results.filter(x=>x===0).length;
+ const parts=[
+  valid(PTS)?Math.min(30,PTS/g):null,
+  valid(film,guarded,stops)?film+8*Math.max(0,1-guarded)+stops:null,
+  valid(PTS,shots)?(shots===0?0:15*Math.min(1,ts/.70)*Math.min(1,shots/8)):null,
+  valid(AST,TO)?15*Math.min(1,AST/(6*g+TO)):null,
+  valid(REB)?10*Math.min(1,REB/(12*g)):null,
+  results.every(finite)?5*(wins+ties/2)/g:null
+ ].map(x=>round(x));
+ const base=parts.every(finite)?round(parts.reduce((a,b)=>a+b,0)):null;
+ // Equal weight to rate per appearance and contribution per team game.
+ const factor=.5+.5*g/teamGames;
+ return {parts,base,factor,teamGames,score:finite(base)?round(base*factor):null,
+   inputs:{...raw,position,contest,threes,shots,ts,film,guarded,stops,wins,ties}};
+}
 function ladder(players){
  const games=players.flatMap(p=>p.games);
  const dated=games.every(g=>/^\d{4}-\d\d-\d\d$/.test(g.match.date)&&finite(Date.parse(g.match.date)));
@@ -124,12 +167,17 @@ function ladder(players){
  const weeks=[...new Set(games.map(week))].sort((a,b)=>a-b);
  let last=new Map();
  return weeks.map(w=>{
-   const rows=[];
+   const rows=[],schedule=new Map();
+   for(const p of players){
+     if(!schedule.has(p.team))schedule.set(p.team,new Set());
+     for(const g of p.games)if(week(g)<=w)schedule.get(p.team).add(g.match.id??g.game);
+   }
    for(const p of players){
     const played=p.games.filter(g=>week(g)<=w);
     if(!played.length)continue;
-    const score=round(total(played,g=>g.GmSc));
-    rows.push({p,played,score,place:null,move:null});
+    const ids=new Set(played.map(g=>g.match.id??g.game));
+    if(ids.size!==played.length)throw Error('Duplicate player appearance');
+    rows.push({p,played,...mvpScore(played,schedule.get(p.team).size),place:null,move:null});
    }
    rows.sort((a,b)=>(a.score===null)-(b.score===null)||b.score-a.score||a.p.name.localeCompare(b.p.name)||a.p.id.localeCompare(b.p.id));
    rows.forEach((r,i)=>{
@@ -143,5 +191,5 @@ function ladder(players){
    return {rows,label:dated?'Week of '+date:'Round '+(w+1)};
  });
 }
-window.Advanced={info,format,enrich,ladder};
+window.Advanced={info,format,enrich,ladder,weights};
 })();

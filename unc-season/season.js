@@ -31,27 +31,70 @@ const views = [
     note:'Opponents shot '+team.Opp+' ('+stat(team,'Opp%')+') overall, including '+team.DFG+' guarded and '+team.Open+' open or unclear. Rebounds, steals, blocks and fouls are per game.'
   }
 ];
+const advanced={
+  keys:['MVP','GmSc','PER','TS%','USG%','AST/TO','TOV%','STOCKS','DeFG%','3PAr','FTr'],key:'MVP',
+  note:'Loading advanced stats…'
+};
+views.push(advanced);
+const button=document.createElement('button');
+button.textContent='Advanced';
+button.setAttribute('aria-pressed','false');
+$('.choices').append(button);
+tabs.push(button);
+const guide=$('#guide').textContent;
+document.addEventListener('DOMContentLoaded',async()=>{
+  try{
+    const {players,missing}=await window.leagueData;
+    const club=$('.compareNav').dataset.team;
+    const scores=Advanced.ladder(players).at(-1).rows.filter(r=>r.p.team===club);
+    advanced.rows=people.map(person=>{
+      const row=scores.find(({p})=>p.name===person.Name&&p.jersey===String(person.Jersey));
+      if(!row)throw Error('Missing season player');
+      return {...person,...row.p.avg,MVP:row.score};
+    });
+    advanced.note='';
+    advanced.warning=missing?.length?'Some teams are unavailable. Ranks and estimates reflect loaded teams only.':'';
+  }catch{
+    advanced.note='Advanced stats unavailable. Reload to try again.';
+  }
+  if(views[view]===advanced)render();
+});
 const titles={PTS:'PPG',REB:'RPG',AST:'APG',STL:'SPG',BLK:'BPG',TO:'TOPG',MIN:'MPG',DFG:'Guarded',DRB:'DREB'};
-const info={GP:'Games played',DFG:'Guarded makes / attempts', 'DFG%':'Opponent shooting when guarded',MIN:'Minutes per game', DRB:'Defensive rebounds per game','eFG%':'Effective field goal percentage','TS%':'True shooting percentage'};
+const info={MVP:'Season MVP score out of 100',GP:'Games played',DFG:'Guarded makes / attempts', 'DFG%':'Opponent shooting when guarded',MIN:'Minutes per game', DRB:'Defensive rebounds per game','eFG%':'Effective field goal percentage','TS%':'True shooting percentage'};
 let view=0,key=views[0].key,dir=-1;
 function render(){
-  const {keys,note}=views[view];
+  const {keys,note,rows:lines=people}=views[view];
+  const showAdvanced=views[view]===advanced;
+  const metrics=showAdvanced?window.Advanced?.info:{};
+  document.querySelectorAll('.seasonSave,#averages .download').forEach(a=>a.hidden=showAdvanced);
+  const unavailable=showAdvanced&&!advanced.rows;
+  $('.tableWrap').hidden=unavailable;
+  $('#guide').textContent=unavailable?note:showAdvanced?(advanced.warning||'Pick a player for the MVP breakdown.'):guide;
+  if(unavailable){
+    $('#calc').textContent='';
+    return;
+  }
   const number = p => typeof p[key]==='string'?Number(p[key].split('/')[1]):p[key];
-  const rows=people.slice().sort((a,b)=>{
+  const rows=lines.slice().sort((a,b)=>{
     if (number(a)==null || number(b)==null) return (number(a)==null)-(number(b)==null);
-    return (number(a)-number(b))*dir || b.GP-a.GP || b.PTS-a.PTS;
+    return (number(a)-number(b))*dir || (showAdvanced?a.Name.localeCompare(b.Name):b.GP-a.GP || b.PTS-a.PTS);
   });
-  const cells = p => keys.map(k=>'<td'+(key===k?' class="focus"':'')+'>'+stat(p,k)+'</td>').join('');
+  const value=(p,k)=>metrics[k]?Advanced.format(p,k,'avg'):stat(p,k);
+  const cells = p => keys.map(k=>'<td'+(key===k?' class="focus"':'')+'>'+value(p,k)+'</td>').join('');
   const headers=keys.map(k=>{
     const sort = k===key?' aria-sort="'+(dir>0?'ascending':'descending')+'"':'';
-    const label = titles[k]||k;
-    const tip = info[k] || (typeof team[k]==='string'?label+' · Sort by attempts':label);
+    const label = metrics[k]?.short||titles[k]||k;
+    const tip = metrics[k]?.label || info[k] || (typeof team[k]==='string'?label+' · Sort by attempts':label);
     return '<th scope="col"'+sort+'><button data-key="'+k+'" title="'+tip+'">'+label+(k===key?(dir>0?' ↑':' ↓'):'')+'</button></th>';
   });
   $('#table').innerHTML='<thead><tr><th scope="col">Player</th>'+headers.join('')+'</tr></thead><tbody>'+
-    rows.map(p=>'<tr><th scope="row"><a href="#'+slug(p)+'" aria-haspopup="dialog"><span>'+p.Jersey+'</span>'+p.Name+'</a></th>'+cells(p)+'</tr>').join('')+
-    '</tbody><tfoot><tr><th scope="row">Unc Squad</th>'+cells(team)+'</tr></tfoot>';
+    rows.map(p=>'<tr><th scope="row"><a href="#'+slug(p)+(showAdvanced?'/advanced':'')+'" aria-haspopup="dialog"><span>'+p.Jersey+'</span>'+p.Name+'</a></th>'+cells(p)+'</tr>').join('')+
+    '</tbody>'+(showAdvanced?'':'<tfoot><tr><th scope="row">Unc Squad</th>'+cells(team)+'</tr></tfoot>');
   $('#calc').textContent=note;
+  if(showAdvanced){
+    const help=key==='MVP'?'MVP is scored out of 100. Game Score and stocks are per game. PER* and usage are estimates.':metrics[key]?.help||info[key]+'.';
+    $('#calc').textContent+=help;
+  }
 }
 tabs.forEach((btn,i)=>btn.onclick=()=>{
   view=i;key=views[i].key;dir=views[i].asc?1:-1;
@@ -62,7 +105,7 @@ $('#table').addEventListener('click',event=>{
   const btn=event.target.closest('button');
   if(!btn)return;
   const next=btn.dataset.key;
-  dir=key===next?-dir:next==='DFG%'?1:-1;
+  dir=key===next?-dir:(next==='DFG%'||window.Advanced?.info[next]?.low)?1:-1;
   key=next;render();
   $('#table [aria-sort] button').focus({preventScroll:true});
 });
