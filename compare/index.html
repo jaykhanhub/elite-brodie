@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="../elite.svg">
 <link rel="preload" href="../fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=leaders">
+<link rel="stylesheet" href="style.css?v=advanced">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -48,14 +48,14 @@
   <div id="datePickers" hidden></div>
   <div id="pinned">
     <div class="filters" role="group" aria-label="Stat category">
-    <button data-view="box">Box score</button><button data-view="shooting">Shooting</button><button data-view="defense">Defense</button><button data-view="splits">Splits</button><button data-view="grades">Grades</button>
+    <button data-view="box" aria-label="Box score">Box<span>&nbsp;score</span></button><button data-view="advanced">Advanced</button><button data-view="shooting">Shooting</button><button data-view="defense">Defense</button><button data-view="splits">Splits</button><button data-view="grades">Grades</button>
    </div>
    <div id="mini" role="group" aria-label="Stats won in this section"></div>
   </div>
   <div id="numbers"></div>
   <div class="tools"><button id="export"><svg><use href="#download"/></svg>Save all stats</button><details><summary>How we count</summary>
    <p>These numbers come from game film. Per-game averages use appearances only. Shooting percentages pool makes and attempts. A dash means no attempts or no data. Minutes and plus/minus are estimates.</p>
-   <p>Each checked stat counts as one win in this section. Ties, missing data, attempts, makes allowed, minutes and games played stay out of the score. Lower wins for turnovers, fouls and opponent shooting percentages. Guarded twos and threes use makes divided by attempts.</p>
+   <p>Each checked stat counts as one win in this section. Ties, missing data, attempts, makes allowed, minutes and games played stay out of the score. Lower wins for turnovers, fouls and opponent shooting percentages. Guarded twos and threes use makes divided by attempts. Usage and shot selection describe a role and don’t count as wins.</p>
    <p>Guarded shots go to one defender at release. Open looks and unclear assignments stay with the team. Grades are film judgments. Select a game to see the individual marks.</p>
   </details></div>
   <section id="reports" aria-label="Player profiles"></section>
@@ -66,11 +66,12 @@
  <video id="video" playsinline controls preload="none"></video><div class="films" id="playlist"></div>
 </dialog>
 <div id="notice" role="status"></div><div class="sr" id="status" aria-live="polite"></div>
-<script src="../season/stats.js"></script>
+<script src="../season/stats.js?v=advanced"></script>
 <script>const clubs={elite:{name:'Elite',folder:'season',season:window.season,games:[]}};window.season=null;</script>
-<script src="../unc-season/stats.js?v=review"></script>
+<script src="../unc-season/stats.js?v=advanced"></script>
 <script>clubs.unc={name:'Unc Squad',folder:'unc-season',season:window.season,games:[]};</script>
-<script src="stats.js?v=leaders"></script>
+<script src="../advanced/model.js"></script>
+<script src="stats.js?v=advanced"></script>
 <script src="jersey.js"></script>
-<script src="app.js?v=leaders"></script>
+<script src="app.js?v=advanced"></script>
 </body></html>

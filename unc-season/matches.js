@@ -5,7 +5,7 @@ window.matches = [
       {
         "nba": "Damian Lillard",
         "trait": "Shooting off the bounce",
-        "text": "Seven makes from deep in two games. The first pull-up beats the retreat. Against Morts, he rises as the screener arrives and gets the ball away before the closeout.",
+        "text": "Haseeb took 60% of his shots from deep, hitting 7 of 27. He pulls up against a retreating defense in the opener and rises as the screen arrives against Morts.",
         "img": "../unc-squad/nba/damian-lillard.png",
         "profile": "https://www.nba.com/player/203081/damian-lillard",
         "plays": [
@@ -24,7 +24,7 @@ window.matches = [
       {
         "nba": "James Harden",
         "trait": "Drawing the help",
-        "text": "Haseeb draws the last defender on the break against the Hooperz. Against Morts he turns the corner on the right. Both passes find Usman at the rim.",
+        "text": "Twelve assists and five turnovers. Haseeb draws the last defender on the break, then turns the corner against Morts. Both passes find Usman at the rim.",
         "img": "../unc-squad/nba/james-harden.png",
         "profile": "https://www.nba.com/player/201935/james-harden",
         "plays": [
@@ -48,7 +48,7 @@ window.matches = [
       {
         "nba": "Josh Hart",
         "trait": "Rebound and run",
-        "text": "Watch Rafay’s first look after each rebound. He finds a guard against the Hooperz and gets the ball ahead to Haseeb against Morts.",
+        "text": "Rafay’s turnovers dropped from five to zero. Watch his first pass off the glass in both games. He gets it to a guard early and lets the break run.",
         "img": "../unc-squad/nba/josh-hart.png",
         "profile": "https://www.nba.com/player/1628404/josh-hart",
         "plays": [
@@ -91,7 +91,7 @@ window.matches = [
       {
         "nba": "Derrick White",
         "trait": "Meeting drives at the rim",
-        "text": "Opponents missed all 15 attempts we matched to Bhavdeep on film. These two show how early he starts moving when a guard gets downhill.",
+        "text": "Four steals and a block in two games. Opponents missed all 15 shots Bhavdeep guarded. Watch how early he moves to cut off each drive.",
         "img": "../unc-squad/nba/derrick-white.png",
         "profile": "https://www.nba.com/player/1628401/derrick-white",
         "plays": [
@@ -134,7 +134,7 @@ window.matches = [
       {
         "nba": "Kyle Anderson",
         "trait": "Changing the timing",
-        "text": "Five baskets on 10 tries. Nadir lets the defender jump first in the opener and releases early over the help against Morts.",
+        "text": "Nadir took all 10 shots inside the arc and hit five. He waits for the defender to jump in the opener, then releases early over the help against Morts.",
         "img": "../unc-squad/nba/kyle-anderson.png",
         "profile": "https://www.nba.com/player/203937/kyle-anderson",
         "plays": [
@@ -196,7 +196,7 @@ window.matches = [
       {
         "nba": "Draymond Green",
         "trait": "Finding the free man",
-        "text": "Seven assists in two games. Usman passes out of a crowd in the opener. Against Morts he spots Wasib sealing a smaller defender on the block.",
+        "text": "Seven assists to four turnovers. Usman finds Haseeb outside a crowd in the opener. Against Morts he spots Wasib sealing a smaller defender on the block.",
         "img": "../unc-squad/nba/draymond-green.png",
         "profile": "https://www.nba.com/player/203110/draymond-green",
         "plays": [
@@ -239,7 +239,7 @@ window.matches = [
       {
         "nba": "Julius Randle",
         "trait": "Baseline power",
-        "text": "The first catch comes in the corner, the next on the block. In each one he gets his shoulder outside and takes the short route to the basket.",
+        "text": "Wasib took six free throws and 20 shots from the floor. Whether he catches in the corner or on the block, Wasib gets his shoulder past the defender and takes the baseline.",
         "img": "../unc-squad/nba/julius-randle.png",
         "profile": "https://www.nba.com/player/203944/julius-randle",
         "plays": [

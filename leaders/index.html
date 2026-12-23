@@ -9,11 +9,12 @@
 <link rel="icon" href="../elite.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/BarlowCondensed-BlackItalic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="source.js"></script>
+<link rel="stylesheet" href="style.css?v=advanced">
+<script defer src="../advanced/model.js"></script>
+<script defer src="source.js?v=advanced"></script>
 <script defer src="../compare/jersey.js"></script>
-<script defer src="rank.js"></script>
-<script defer src="app.js"></script>
+<script defer src="rank.js?v=advanced"></script>
+<script defer src="app.js?v=advanced"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -44,12 +45,14 @@
  <noscript>Enable JavaScript to see the standings.</noscript>
  <div id="loaded" hidden>
   <p id="notice" hidden></p>
+  <div class="labBar"><a href="../advanced/index.html"><svg><use href="#crown"/></svg> MVP ladder <span>· Efficiency · Highs</span></a><button id="advancedFilter" aria-pressed="false">Advanced stats</button></div>
   <div class="toolbar">
    <div id="shortcuts" role="group" aria-label="Popular stats"></div>
    <label class="field metric"><select id="stat" aria-label="Choose any stat"></select><svg><use href="#down"/></svg></label>
    <label class="field"><select id="team" aria-label="Filter team"></select><svg><use href="#down"/></svg></label>
    <label class="field games" hidden><select id="game" aria-label="Filter game"></select><svg><use href="#down"/></svg></label>
   </div>
+  <p id="explainer" hidden></p>
   <div class="board">
    <aside id="featured" aria-label="Selected performance"></aside>
    <section id="rankings" aria-labelledby="metricName">
